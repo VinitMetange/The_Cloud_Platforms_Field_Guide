@@ -1,0 +1,2510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Cloud Platforms Field Guide — Complete Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --bg2: #0f1628;
+    --bg3: #151d35;
+    --surface: #1a2340;
+    --surface2: #1f2a4a;
+    --border: #2a3a60;
+    --border2: #3a4f80;
+    --text: #e8edf8;
+    --text2: #a0b0d0;
+    --text3: #6070a0;
+    --accent: #4d9fff;
+    --accent2: #7bc4ff;
+    --aws: #ff9500;
+    --gcp: #4285f4;
+    --azure: #00a8e0;
+    --green: #2dd4a0;
+    --red: #ff5a6e;
+    --yellow: #ffd166;
+    --purple: #b57bee;
+    --font-head: 'Syne', sans-serif;
+    --font-body: 'Lora', serif;
+    --font-mono: 'DM Mono', monospace;
+    --radius: 12px;
+    --radius-sm: 6px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.5);
+    --glow: 0 0 30px rgba(77,159,255,0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ──────── NOISE OVERLAY ──────── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: 0.4;
+  }
+
+  /* ──────── HEADER ──────── */
+  .site-header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,14,26,0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+  }
+
+  .header-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; gap: 1.5rem;
+    height: 52px;
+  }
+
+  .site-logo {
+    font-family: var(--font-head);
+    font-weight: 800; font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    color: var(--accent2);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .nav-links {
+    display: flex; gap: 0.25rem;
+    list-style: none; flex-wrap: wrap;
+  }
+
+  .nav-links button {
+    background: none; border: none;
+    font-family: var(--font-head); font-size: 0.75rem; font-weight: 600;
+    color: var(--text3); cursor: pointer; padding: 0.3rem 0.6rem;
+    border-radius: var(--radius-sm);
+    transition: color 0.2s, background 0.2s;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .nav-links button:hover, .nav-links button.active {
+    color: var(--accent2); background: rgba(77,159,255,0.1);
+  }
+
+  .search-wrap {
+    margin-left: auto; flex-shrink: 0;
+  }
+
+  #search-input {
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--text); font-family: var(--font-mono); font-size: 0.8rem;
+    padding: 0.35rem 0.75rem; border-radius: 999px;
+    outline: none; width: 200px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  #search-input:focus {
+    border-color: var(--accent); box-shadow: 0 0 0 3px rgba(77,159,255,0.15);
+  }
+
+  /* ──────── HERO ──────── */
+  .hero {
+    position: relative;
+    padding: 5rem 2rem 3.5rem;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero-grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(77,159,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(77,159,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 100%);
+  }
+
+  .hero-badge {
+    display: inline-block;
+    font-family: var(--font-mono); font-size: 0.7rem;
+    color: var(--accent); background: rgba(77,159,255,0.1);
+    border: 1px solid rgba(77,159,255,0.3);
+    padding: 0.25rem 0.75rem; border-radius: 999px;
+    margin-bottom: 1.5rem; letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-family: var(--font-head); font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 800; line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--aws) 0%, var(--gcp) 50%, var(--azure) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 1.05rem; color: var(--text2); max-width: 640px; margin: 0 auto 2rem;
+    font-style: italic;
+  }
+
+  .hero-stats {
+    display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+  }
+
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: var(--font-head); font-size: 2rem; font-weight: 800;
+    color: var(--accent2); display: block;
+  }
+  .stat-label { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text3); letter-spacing: 0.08em; }
+
+  .hero-share {
+    display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap;
+  }
+
+  .btn-share {
+    font-family: var(--font-head); font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 0.5rem 1.25rem; border-radius: 999px;
+    border: 1px solid var(--border2); cursor: pointer;
+    background: var(--surface); color: var(--text2);
+    transition: all 0.2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-share:hover { background: var(--surface2); color: var(--text); border-color: var(--accent); }
+
+  .author-line {
+    margin-top: 2rem;
+    font-family: var(--font-mono); font-size: 0.75rem; color: var(--text3);
+  }
+  .author-line a { color: var(--accent); text-decoration: none; }
+  .author-line a:hover { text-decoration: underline; }
+
+  /* ──────── MAIN LAYOUT ──────── */
+  .main { max-width: 1200px; margin: 0 auto; padding: 0 2rem 4rem; position: relative; z-index: 1; }
+
+  /* ──────── TABS ──────── */
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ──────── SECTION HEADER ──────── */
+  .section-header {
+    display: flex; align-items: baseline; gap: 1rem;
+    margin-bottom: 2rem; padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-title {
+    font-family: var(--font-head); font-size: 1.4rem; font-weight: 800;
+    color: var(--text);
+  }
+  .section-sub { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text3); }
+
+  /* ──────── DOMAIN GRID ──────── */
+  .domain-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.25rem; margin-bottom: 3rem;
+  }
+
+  .domain-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.5rem;
+    cursor: pointer; transition: all 0.25s;
+    position: relative; overflow: hidden;
+  }
+
+  .domain-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: var(--card-accent, var(--accent));
+    opacity: 0.7;
+  }
+
+  .domain-card:hover {
+    border-color: var(--border2); transform: translateY(-2px);
+    box-shadow: var(--shadow), var(--glow);
+  }
+
+  .domain-card-header {
+    display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.5rem;
+  }
+
+  .domain-icon {
+    width: 38px; height: 38px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; flex-shrink: 0;
+    background: rgba(255,255,255,0.05);
+  }
+
+  .domain-card h3 {
+    font-family: var(--font-head); font-size: 0.95rem; font-weight: 700;
+    color: var(--text); line-height: 1.3;
+  }
+
+  .domain-card p {
+    font-size: 0.82rem; color: var(--text2); line-height: 1.5;
+    margin-bottom: 0.75rem;
+  }
+
+  .tag-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+
+  .tag {
+    font-family: var(--font-mono); font-size: 0.65rem;
+    padding: 0.2rem 0.5rem; border-radius: 4px;
+    background: rgba(77,159,255,0.08); color: var(--accent);
+    border: 1px solid rgba(77,159,255,0.2);
+  }
+
+  .card-arrow {
+    position: absolute; right: 1.25rem; bottom: 1.25rem;
+    font-size: 0.75rem; color: var(--text3); font-family: var(--font-mono);
+    transition: color 0.2s, transform 0.2s;
+  }
+  .domain-card:hover .card-arrow { color: var(--accent); transform: translateX(3px); }
+
+  /* ──────── TOPIC DETAIL ──────── */
+  .topic-detail { display: none; }
+  .topic-detail.open { display: block; }
+
+  .detail-back {
+    font-family: var(--font-head); font-size: 0.8rem; font-weight: 700;
+    letter-spacing: 0.05em; color: var(--text3);
+    background: none; border: none; cursor: pointer;
+    padding: 0.5rem 0; margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.4rem;
+    transition: color 0.2s;
+  }
+  .detail-back:hover { color: var(--accent); }
+
+  .detail-title {
+    font-family: var(--font-head); font-size: 1.8rem; font-weight: 800;
+    margin-bottom: 0.5rem;
+  }
+
+  .detail-lead {
+    font-size: 1rem; color: var(--text2); margin-bottom: 2rem;
+    max-width: 720px; font-style: italic;
+  }
+
+  .detail-section { margin-bottom: 2.5rem; }
+
+  .detail-section h4 {
+    font-family: var(--font-head); font-size: 0.85rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1rem;
+  }
+
+  .detail-section p { font-size: 0.9rem; color: var(--text2); margin-bottom: 0.75rem; line-height: 1.7; }
+
+  .code-block {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 1rem 1.25rem;
+    font-family: var(--font-mono); font-size: 0.78rem;
+    color: var(--text2); overflow-x: auto; white-space: pre;
+    line-height: 1.6; margin: 0.75rem 0;
+  }
+  .code-block .kw { color: var(--purple); }
+  .code-block .str { color: var(--green); }
+  .code-block .cm { color: var(--text3); font-style: italic; }
+  .code-block .num { color: var(--yellow); }
+  .code-block .fn { color: var(--aws); }
+
+  .comparison-table {
+    width: 100%; border-collapse: collapse;
+    font-size: 0.82rem; margin: 0.75rem 0;
+  }
+  .comparison-table th {
+    font-family: var(--font-head); font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--text3); padding: 0.6rem 1rem;
+    border-bottom: 1px solid var(--border); text-align: left;
+    background: var(--bg);
+  }
+  .comparison-table td {
+    padding: 0.7rem 1rem; border-bottom: 1px solid rgba(42,58,96,0.5);
+    color: var(--text2); line-height: 1.5;
+  }
+  .comparison-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .pill-aws { color: var(--aws); font-weight: 600; }
+  .pill-gcp { color: var(--gcp); font-weight: 600; }
+  .pill-azure { color: var(--azure); font-weight: 600; }
+  .pill-best { color: var(--green); font-weight: 600; font-size: 0.7rem; }
+
+  .callout {
+    border-left: 3px solid var(--accent);
+    background: rgba(77,159,255,0.06);
+    padding: 0.75rem 1rem; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    margin: 0.75rem 0;
+  }
+  .callout.warn { border-color: var(--yellow); background: rgba(255,209,102,0.06); }
+  .callout.danger { border-color: var(--red); background: rgba(255,90,110,0.06); }
+  .callout p { font-size: 0.83rem; margin: 0; }
+
+  /* ──────── DOMAIN SECTION IN ALL TOPICS ──────── */
+  .domain-section-label {
+    font-family: var(--font-head); font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text3); margin: 2.5rem 0 1rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .domain-section-label::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+
+  /* ──────── COST CALCULATOR ──────── */
+  .calc-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  @media (max-width: 700px) { .calc-grid { grid-template-columns: 1fr; } }
+
+  .calc-panel {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.5rem;
+  }
+  .calc-panel h4 {
+    font-family: var(--font-head); font-size: 0.78rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--text3); margin-bottom: 1.25rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+
+  .range-row {
+    display: flex; align-items: center; gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  .range-row label {
+    font-family: var(--font-mono); font-size: 0.75rem;
+    color: var(--text2); flex: 1; min-width: 0;
+  }
+  .range-row input[type=range] {
+    flex: 1; accent-color: var(--accent);
+    height: 4px; cursor: pointer;
+  }
+  .range-val {
+    font-family: var(--font-mono); font-size: 0.72rem;
+    color: var(--accent); width: 60px; text-align: right; flex-shrink: 0;
+  }
+
+  .num-input {
+    background: var(--bg); border: 1px solid var(--border);
+    color: var(--text); font-family: var(--font-mono); font-size: 0.78rem;
+    padding: 0.3rem 0.5rem; border-radius: 4px; width: 80px; text-align: right;
+    outline: none;
+  }
+  .num-input:focus { border-color: var(--accent); }
+
+  .results-panel {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.5rem;
+    grid-column: 1 / -1;
+  }
+
+  .results-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem; margin-bottom: 1rem;
+  }
+
+  .result-card {
+    background: var(--surface); border-radius: var(--radius-sm);
+    padding: 0.9rem 1rem; text-align: center;
+  }
+  .result-label {
+    font-family: var(--font-mono); font-size: 0.65rem;
+    color: var(--text3); letter-spacing: 0.06em;
+    text-transform: uppercase; margin-bottom: 0.35rem;
+  }
+  .result-value {
+    font-family: var(--font-head); font-size: 1.3rem; font-weight: 800;
+    color: var(--accent2);
+  }
+
+  /* ──────── CHECKLIST ──────── */
+  .checklist-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .checklist-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.5rem;
+  }
+
+  .checklist-card h3 {
+    font-family: var(--font-head); font-size: 0.9rem; font-weight: 700;
+    color: var(--text); margin-bottom: 0.4rem;
+  }
+
+  .progress-bar-wrap {
+    height: 4px; background: var(--bg3);
+    border-radius: 2px; margin-bottom: 1.25rem; overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%; background: var(--green);
+    border-radius: 2px; transition: width 0.4s;
+  }
+  .progress-label {
+    font-family: var(--font-mono); font-size: 0.68rem;
+    color: var(--text3); margin-bottom: 0.5rem;
+  }
+
+  .checklist-item {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    padding: 0.6rem 0; border-bottom: 1px solid rgba(42,58,96,0.4);
+    cursor: pointer;
+  }
+  .checklist-item:last-child { border-bottom: none; }
+
+  .check-box {
+    width: 18px; height: 18px; border-radius: 4px;
+    border: 1.5px solid var(--border2); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 2px; transition: all 0.2s;
+  }
+  .checklist-item.checked .check-box {
+    background: var(--green); border-color: var(--green);
+  }
+  .checklist-item.checked .check-box::after { content: '✓'; font-size: 0.7rem; color: #000; font-weight: 700; }
+
+  .check-text {
+    font-size: 0.82rem; color: var(--text2); line-height: 1.5;
+  }
+  .checklist-item.checked .check-text { text-decoration: line-through; color: var(--text3); }
+
+  /* ──────── METRICS ──────── */
+  .metrics-section { margin-bottom: 2.5rem; }
+  .metrics-section h3 {
+    font-family: var(--font-head); font-size: 0.95rem; font-weight: 700;
+    color: var(--text); margin-bottom: 1rem;
+  }
+
+  .table-wrap { overflow-x: auto; border-radius: var(--radius); }
+
+  /* ──────── PROVIDER BADGE ──────── */
+  .provider-badges {
+    display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem;
+  }
+  .pbadge {
+    font-family: var(--font-head); font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.06em; padding: 0.3rem 0.75rem; border-radius: 999px;
+    border: 1px solid;
+  }
+  .pbadge-aws { color: var(--aws); border-color: var(--aws); background: rgba(255,149,0,0.08); }
+  .pbadge-gcp { color: var(--gcp); border-color: var(--gcp); background: rgba(66,133,244,0.08); }
+  .pbadge-azure { color: var(--azure); border-color: var(--azure); background: rgba(0,168,224,0.08); }
+
+  /* ──────── DECISION TREE ──────── */
+  .decision-tree {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.5rem;
+    margin: 0.75rem 0;
+  }
+  .decision-tree .dt-q {
+    font-family: var(--font-head); font-size: 0.85rem; font-weight: 700;
+    color: var(--text); margin-bottom: 0.5rem;
+  }
+  .decision-tree .dt-opts {
+    display: flex; flex-direction: column; gap: 0.4rem; padding-left: 1rem;
+  }
+  .decision-tree .dt-opt {
+    font-size: 0.82rem; color: var(--text2); padding: 0.35rem 0.75rem;
+    border-left: 2px solid var(--border2);
+  }
+  .decision-tree .dt-opt .dt-ans {
+    color: var(--accent2); font-family: var(--font-mono); font-size: 0.78rem;
+  }
+
+  /* ──────── ABOUT ──────── */
+  .about-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem; margin-bottom: 2rem;
+  }
+
+  .about-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.25rem;
+  }
+  .about-card .about-icon { font-size: 1.4rem; margin-bottom: 0.5rem; }
+  .about-card h4 {
+    font-family: var(--font-head); font-size: 0.85rem; font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  .about-card p { font-size: 0.82rem; color: var(--text2); line-height: 1.5; }
+
+  .coverage-table {
+    width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-bottom: 2rem;
+  }
+  .coverage-table th {
+    font-family: var(--font-head); font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--text3); padding: 0.6rem 1rem;
+    border-bottom: 1px solid var(--border); text-align: left;
+    background: var(--bg);
+  }
+  .coverage-table td {
+    padding: 0.7rem 1rem; border-bottom: 1px solid rgba(42,58,96,0.5);
+    color: var(--text2);
+  }
+
+  /* ──────── RESPONSIVE ──────── */
+  @media (max-width: 600px) {
+    .hero-stats { gap: 1.5rem; }
+    .domain-grid { grid-template-columns: 1fr; }
+    .checklist-grid { grid-template-columns: 1fr; }
+    .header-inner { gap: 0.75rem; }
+    .nav-links { gap: 0; }
+    #search-input { width: 130px; }
+  }
+
+  /* ──────── FOOTER ──────── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem; text-align: center;
+    font-family: var(--font-mono); font-size: 0.72rem; color: var(--text3);
+    position: relative; z-index: 1;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  /* ──────── UTIL ──────── */
+  .hidden { display: none !important; }
+  .text-aws { color: var(--aws); }
+  .text-gcp { color: var(--gcp); }
+  .text-azure { color: var(--azure); }
+  .text-green { color: var(--green); }
+  .text-red { color: var(--red); }
+
+  /* search highlight */
+  mark { background: rgba(255,209,102,0.25); color: inherit; border-radius: 2px; }
+
+  /* provider selector */
+  .provider-tabs {
+    display: flex; gap: 0.5rem; margin-bottom: 1.5rem;
+  }
+  .provider-tab-btn {
+    font-family: var(--font-head); font-size: 0.75rem; font-weight: 700;
+    padding: 0.4rem 1rem; border-radius: 999px; border: 1px solid var(--border2);
+    background: var(--surface); color: var(--text3); cursor: pointer;
+    transition: all 0.2s;
+  }
+  .provider-tab-btn.active-aws { background: rgba(255,149,0,0.12); color: var(--aws); border-color: var(--aws); }
+  .provider-tab-btn.active-gcp { background: rgba(66,133,244,0.12); color: var(--gcp); border-color: var(--gcp); }
+  .provider-tab-btn.active-azure { background: rgba(0,168,224,0.12); color: var(--azure); border-color: var(--azure); }
+
+  /* scroll to top */
+  #top-btn {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
+    background: var(--surface2); border: 1px solid var(--border2);
+    color: var(--text2); font-size: 1rem; width: 40px; height: 40px;
+    border-radius: 50%; cursor: pointer; display: flex; align-items: center;
+    justify-content: center; transition: all 0.2s; opacity: 0;
+  }
+  #top-btn.visible { opacity: 1; }
+  #top-btn:hover { background: var(--accent); color: #000; border-color: var(--accent); }
+</style>
+</head>
+<body>
+
+<!-- SCROLL TOP -->
+<button id="top-btn" title="Back to top">↑</button>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="site-logo">☁ Cloud Field Guide</div>
+    <nav>
+      <ul class="nav-links" id="main-nav">
+        <li><button onclick="showTab('all')" class="active" data-tab="all">All Topics</button></li>
+        <li><button onclick="showTab('foundation')" data-tab="foundation">Foundation</button></li>
+        <li><button onclick="showTab('compute')" data-tab="compute">Compute</button></li>
+        <li><button onclick="showTab('storage')" data-tab="storage">Storage & DB</button></li>
+        <li><button onclick="showTab('network')" data-tab="network">Networking</button></li>
+        <li><button onclick="showTab('security')" data-tab="security">Security</button></li>
+        <li><button onclick="showTab('arch')" data-tab="arch">Architecture</button></li>
+        <li><button onclick="showTab('cost')" data-tab="cost">Cost Hub</button></li>
+        <li><button onclick="showTab('checklists')" data-tab="checklists">Checklists</button></li>
+        <li><button onclick="showTab('metrics')" data-tab="metrics">Metrics</button></li>
+        <li><button onclick="showTab('about')" data-tab="about">About</button></li>
+      </ul>
+    </nav>
+    <div class="search-wrap">
+      <input type="text" id="search-input" placeholder="/ search topics…" autocomplete="off">
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="main-content">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-badge">Living Reference — v1.0 — 2026</div>
+  <h1>The Cloud Platforms <em>Field Guide</em></h1>
+  <p class="hero-sub">A complete reference for understanding, designing, and operating cloud infrastructure across AWS, GCP, and Azure. Every service explained, every trade-off quantified.</p>
+  <div class="hero-stats">
+    <div class="stat-item"><span class="stat-num">30</span><span class="stat-label">Topics covered</span></div>
+    <div class="stat-item"><span class="stat-num">6</span><span class="stat-label">Domain areas</span></div>
+    <div class="stat-item"><span class="stat-num">3</span><span class="stat-label">Cloud providers</span></div>
+    <div class="stat-item"><span class="stat-num">10+</span><span class="stat-label">Checklists & tools</span></div>
+  </div>
+  <div class="hero-share">
+    <a href="#" class="btn-share" onclick="copyLink()">🔗 Copy link</a>
+    <a href="https://www.linkedin.com/shareArticle?url=cloud-guide" class="btn-share" target="_blank">Share on LinkedIn</a>
+    <a href="https://twitter.com/intent/tweet?text=Cloud+Platforms+Field+Guide" class="btn-share" target="_blank">Post on X</a>
+  </div>
+  <div class="author-line">Built as a companion to the <a href="https://vinitmetange.github.io/Agentic_Ai_Guide/" target="_blank">Agentic AI Field Guide</a> by Vinit Metange</div>
+</section>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- ═══ ALL TOPICS TAB ═══ -->
+  <div class="tab-panel active" id="tab-all">
+    <div id="all-cards-view">
+      <div class="section-header">
+        <span class="section-title">All Topics</span>
+        <span class="section-sub">Click any card to read the full explanation, service comparisons, and decision frameworks.</span>
+      </div>
+
+      <div class="domain-section-label">Foundation & Cloud Concepts</div>
+      <div class="domain-grid" id="grid-foundation"></div>
+
+      <div class="domain-section-label">Compute Services</div>
+      <div class="domain-grid" id="grid-compute"></div>
+
+      <div class="domain-section-label">Storage, Databases & Data</div>
+      <div class="domain-grid" id="grid-storage"></div>
+
+      <div class="domain-section-label">Networking & Content Delivery</div>
+      <div class="domain-grid" id="grid-network"></div>
+
+      <div class="domain-section-label">Security, Identity & Compliance</div>
+      <div class="domain-grid" id="grid-security"></div>
+
+      <div class="domain-section-label">Architecture & Operations</div>
+      <div class="domain-grid" id="grid-arch"></div>
+    </div>
+
+    <div id="all-detail-view" class="hidden"></div>
+  </div>
+
+  <!-- ═══ DOMAIN TABS ═══ -->
+  <div class="tab-panel" id="tab-foundation">
+    <div id="foundation-cards-view">
+      <div class="section-header">
+        <span class="section-title">Foundation & Cloud Concepts</span>
+        <span class="section-sub">Core building blocks every cloud practitioner must know.</span>
+      </div>
+      <div class="domain-grid" id="grid2-foundation"></div>
+    </div>
+    <div id="foundation-detail-view" class="hidden"></div>
+  </div>
+
+  <div class="tab-panel" id="tab-compute">
+    <div id="compute-cards-view">
+      <div class="section-header">
+        <span class="section-title">Compute Services</span>
+        <span class="section-sub">VMs, containers, serverless, and managed runtimes.</span>
+      </div>
+      <div class="domain-grid" id="grid2-compute"></div>
+    </div>
+    <div id="compute-detail-view" class="hidden"></div>
+  </div>
+
+  <div class="tab-panel" id="tab-storage">
+    <div id="storage-cards-view">
+      <div class="section-header">
+        <span class="section-title">Storage, Databases & Data</span>
+        <span class="section-sub">Object storage, relational, NoSQL, warehouses, and streaming.</span>
+      </div>
+      <div class="domain-grid" id="grid2-storage"></div>
+    </div>
+    <div id="storage-detail-view" class="hidden"></div>
+  </div>
+
+  <div class="tab-panel" id="tab-network">
+    <div id="network-cards-view">
+      <div class="section-header">
+        <span class="section-title">Networking & Content Delivery</span>
+        <span class="section-sub">VPCs, load balancers, DNS, CDN, and connectivity.</span>
+      </div>
+      <div class="domain-grid" id="grid2-network"></div>
+    </div>
+    <div id="network-detail-view" class="hidden"></div>
+  </div>
+
+  <div class="tab-panel" id="tab-security">
+    <div id="security-cards-view">
+      <div class="section-header">
+        <span class="section-title">Security, Identity & Compliance</span>
+        <span class="section-sub">IAM, encryption, secrets, compliance, and zero-trust patterns.</span>
+      </div>
+      <div class="domain-grid" id="grid2-security"></div>
+    </div>
+    <div id="security-detail-view" class="hidden"></div>
+  </div>
+
+  <div class="tab-panel" id="tab-arch">
+    <div id="arch-cards-view">
+      <div class="section-header">
+        <span class="section-title">Architecture & Operations</span>
+        <span class="section-sub">Well-Architected frameworks, IaC, observability, and FinOps.</span>
+      </div>
+      <div class="domain-grid" id="grid2-arch"></div>
+    </div>
+    <div id="arch-detail-view" class="hidden"></div>
+  </div>
+
+  <!-- ═══ COST HUB ═══ -->
+  <div class="tab-panel" id="tab-cost">
+    <div class="section-header">
+      <span class="section-title">Cost Hub</span>
+      <span class="section-sub">Interactive calculators for estimating and optimising cloud spend.</span>
+    </div>
+
+    <h3 style="font-family:var(--font-head);font-size:1rem;font-weight:700;margin-bottom:1rem;">VM / Compute Instance Cost Estimator</h3>
+    <div class="calc-grid">
+      <div class="calc-panel">
+        <h4>⚙️ Workload Parameters</h4>
+        <div class="range-row">
+          <label>vCPUs per instance</label>
+          <input type="range" id="c-vcpus" min="1" max="64" value="4" oninput="calcVM()">
+          <span class="range-val" id="v-vcpus">4</span>
+        </div>
+        <div class="range-row">
+          <label>RAM (GB) per instance</label>
+          <input type="range" id="c-ram" min="1" max="256" value="16" oninput="calcVM()">
+          <span class="range-val" id="v-ram">16 GB</span>
+        </div>
+        <div class="range-row">
+          <label>Number of instances</label>
+          <input type="range" id="c-inst" min="1" max="100" value="3" oninput="calcVM()">
+          <span class="range-val" id="v-inst">3</span>
+        </div>
+        <div class="range-row">
+          <label>Hours/day running</label>
+          <input type="range" id="c-hours" min="1" max="24" value="24" oninput="calcVM()">
+          <span class="range-val" id="v-hours">24 h</span>
+        </div>
+      </div>
+      <div class="calc-panel">
+        <h4>💰 Pricing ($/vCPU-hr · edit to update)</h4>
+        <div class="range-row">
+          <label class="text-aws">AWS (On-Demand est.)</label>
+          <input type="number" class="num-input" id="p-aws" value="0.048" step="0.001" oninput="calcVM()">
+          <span class="range-val">$/vCPU·h</span>
+        </div>
+        <div class="range-row">
+          <label class="text-gcp">GCP (On-Demand est.)</label>
+          <input type="number" class="num-input" id="p-gcp" value="0.044" step="0.001" oninput="calcVM()">
+          <span class="range-val">$/vCPU·h</span>
+        </div>
+        <div class="range-row">
+          <label class="text-azure">Azure (On-Demand est.)</label>
+          <input type="number" class="num-input" id="p-azure" value="0.046" step="0.001" oninput="calcVM()">
+          <span class="range-val">$/vCPU·h</span>
+        </div>
+        <div class="range-row">
+          <label>Reserved (1yr) discount</label>
+          <input type="range" id="c-reserved" min="0" max="75" value="40" oninput="calcVM()">
+          <span class="range-val" id="v-reserved">40%</span>
+        </div>
+        <div class="range-row">
+          <label>Spot/Preemptible discount</label>
+          <input type="range" id="c-spot" min="50" max="95" value="70" oninput="calcVM()">
+          <span class="range-val" id="v-spot">70%</span>
+        </div>
+      </div>
+      <div class="results-panel">
+        <h4 style="font-family:var(--font-head);font-size:0.78rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-bottom:1rem;">Monthly Cost Estimate</h4>
+        <div class="results-grid">
+          <div class="result-card"><div class="result-label">AWS On-Demand</div><div class="result-value" id="r-aws-od">–</div></div>
+          <div class="result-card"><div class="result-label">GCP On-Demand</div><div class="result-value" id="r-gcp-od">–</div></div>
+          <div class="result-card"><div class="result-label">Azure On-Demand</div><div class="result-value" id="r-azure-od">–</div></div>
+          <div class="result-card"><div class="result-label">Reserved (best)</div><div class="result-value" id="r-reserved">–</div></div>
+          <div class="result-card"><div class="result-label">Spot/Preemptible</div><div class="result-value" id="r-spot">–</div></div>
+          <div class="result-card"><div class="result-label">Spot Savings/mo</div><div class="result-value" id="r-spot-save">–</div></div>
+        </div>
+        <div class="callout"><p>💡 <strong>Tip:</strong> Reserved instances give the best savings for steady workloads. Use Spot/Preemptible for fault-tolerant batch jobs — savings of 60–90% are typical but interruptions must be handled.</p></div>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--font-head);font-size:1rem;font-weight:700;margin:2rem 0 1rem;">Object Storage Cost Estimator</h3>
+    <div class="calc-grid">
+      <div class="calc-panel">
+        <h4>🗄️ Storage Parameters</h4>
+        <div class="range-row">
+          <label>Storage used (TB)</label>
+          <input type="range" id="s-size" min="0.1" max="500" value="10" step="0.1" oninput="calcStorage()">
+          <span class="range-val" id="sv-size">10 TB</span>
+        </div>
+        <div class="range-row">
+          <label>GET requests / month (M)</label>
+          <input type="range" id="s-gets" min="0" max="1000" value="50" oninput="calcStorage()">
+          <span class="range-val" id="sv-gets">50M</span>
+        </div>
+        <div class="range-row">
+          <label>PUT requests / month (M)</label>
+          <input type="range" id="s-puts" min="0" max="100" value="5" oninput="calcStorage()">
+          <span class="range-val" id="sv-puts">5M</span>
+        </div>
+        <div class="range-row">
+          <label>Egress bandwidth (TB/mo)</label>
+          <input type="range" id="s-egress" min="0" max="200" value="5" oninput="calcStorage()">
+          <span class="range-val" id="sv-egress">5 TB</span>
+        </div>
+      </div>
+      <div class="calc-panel">
+        <h4>💲 Storage Pricing ($/GB/mo)</h4>
+        <div class="range-row">
+          <label class="text-aws">AWS S3 Standard</label>
+          <input type="number" class="num-input" id="sp-aws" value="0.023" step="0.001" oninput="calcStorage()">
+        </div>
+        <div class="range-row">
+          <label class="text-gcp">GCP Cloud Storage</label>
+          <input type="number" class="num-input" id="sp-gcp" value="0.020" step="0.001" oninput="calcStorage()">
+        </div>
+        <div class="range-row">
+          <label class="text-azure">Azure Blob Storage</label>
+          <input type="number" class="num-input" id="sp-azure" value="0.018" step="0.001" oninput="calcStorage()">
+        </div>
+        <div class="range-row">
+          <label>Egress $/GB (avg)</label>
+          <input type="number" class="num-input" id="sp-egress" value="0.085" step="0.001" oninput="calcStorage()">
+        </div>
+      </div>
+      <div class="results-panel">
+        <div class="results-grid">
+          <div class="result-card"><div class="result-label">AWS S3 / mo</div><div class="result-value" id="sr-aws">–</div></div>
+          <div class="result-card"><div class="result-label">GCP Storage / mo</div><div class="result-value" id="sr-gcp">–</div></div>
+          <div class="result-card"><div class="result-label">Azure Blob / mo</div><div class="result-value" id="sr-azure">–</div></div>
+          <div class="result-card"><div class="result-label">Egress cost / mo</div><div class="result-value" id="sr-egress">–</div></div>
+        </div>
+        <div class="callout warn"><p>⚠️ <strong>Egress often dominates.</strong> Keeping data within the same region as your compute dramatically reduces cost. Cross-region and internet egress are priced higher than storage itself at scale.</p></div>
+      </div>
+    </div>
+
+    <h3 style="font-family:var(--font-head);font-size:1rem;font-weight:700;margin:2rem 0 1rem;">Cloud Pricing Quick Reference</h3>
+    <div class="table-wrap">
+      <table class="comparison-table">
+        <thead><tr><th>Service Category</th><th>AWS</th><th>GCP</th><th>Azure</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>General Purpose VM (4vCPU/16GB)</td><td class="pill-aws">m5.xlarge ~$0.192/hr</td><td class="pill-gcp">n2-standard-4 ~$0.190/hr</td><td class="pill-azure">D4s_v3 ~$0.192/hr</td><td>Similar on-demand; negotiated rates vary</td></tr>
+          <tr><td>Object Storage (standard tier)</td><td class="pill-aws">$0.023/GB/mo</td><td class="pill-gcp">$0.020/GB/mo</td><td class="pill-azure">$0.018/GB/mo</td><td>Infrequent access tiers ~40–50% cheaper</td></tr>
+          <tr><td>Managed Kubernetes</td><td class="pill-aws">EKS $0.10/hr/cluster</td><td class="pill-gcp">GKE free (Autopilot nodes billed)</td><td class="pill-azure">AKS free (nodes billed)</td><td>GCP/Azure cluster management is free</td></tr>
+          <tr><td>Serverless (functions)</td><td class="pill-aws">Lambda $0.20/1M req</td><td class="pill-gcp">Cloud Run $0.40/M req</td><td class="pill-azure">Functions $0.20/1M req</td><td>All have generous free tiers</td></tr>
+          <tr><td>Managed PostgreSQL</td><td class="pill-aws">RDS ~$0.115/hr (db.t3.medium)</td><td class="pill-gcp">Cloud SQL ~$0.105/hr</td><td class="pill-azure">Flexible ~$0.092/hr</td><td>Multi-AZ/HA doubles these costs</td></tr>
+          <tr><td>Egress (internet)</td><td class="pill-aws">$0.09/GB (first 10TB)</td><td class="pill-gcp">$0.08/GB (first 1TB)</td><td class="pill-azure">$0.087/GB (first 10TB)</td><td>Major cost at scale; use CDN</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-family:var(--font-mono);font-size:0.7rem;color:var(--text3);margin-top:0.5rem;">Prices are approximate list prices as of 2026. Verify at <a href="https://aws.amazon.com/pricing" target="_blank" style="color:var(--aws)">aws.amazon.com</a> · <a href="https://cloud.google.com/pricing" target="_blank" style="color:var(--gcp)">cloud.google.com</a> · <a href="https://azure.microsoft.com/en-us/pricing" target="_blank" style="color:var(--azure)">azure.microsoft.com</a></p>
+  </div>
+
+  <!-- ═══ CHECKLISTS ═══ -->
+  <div class="tab-panel" id="tab-checklists">
+    <div class="section-header">
+      <span class="section-title">Launch Checklists</span>
+      <span class="section-sub">Use these before deploying any cloud workload to production. Click items to mark complete.</span>
+    </div>
+    <div class="checklist-grid" id="checklist-container"></div>
+  </div>
+
+  <!-- ═══ METRICS ═══ -->
+  <div class="tab-panel" id="tab-metrics">
+    <div class="section-header">
+      <span class="section-title">Metrics Reference</span>
+      <span class="section-sub">Every metric worth tracking, what it measures, and what healthy looks like.</span>
+    </div>
+
+    <div class="metrics-section">
+      <h3>Compute & Infrastructure Health</h3>
+      <div class="table-wrap">
+        <table class="comparison-table">
+          <thead><tr><th>Metric</th><th>What it measures</th><th>How to compute</th><th>Target</th></tr></thead>
+          <tbody>
+            <tr><td>CPU Utilisation</td><td>Average CPU across fleet</td><td>CloudWatch / Stackdriver avg</td><td>40–70% (right-size if &lt;30%)</td></tr>
+            <tr><td>Memory Utilisation</td><td>RAM consumed vs allocated</td><td>Agent metric (not native)</td><td>&lt;80% sustained</td></tr>
+            <tr><td>Instance Availability</td><td>% time instances healthy</td><td>Health checks pass / total</td><td>&gt;99.9%</td></tr>
+            <tr><td>Auto-Scale Response Time</td><td>Lag from spike to scaled-out</td><td>Scale-out trigger to ready</td><td>&lt;3 min for most workloads</td></tr>
+            <tr><td>Cold Start Latency (serverless)</td><td>Init time for new instances</td><td>Invocation duration - exec duration</td><td>&lt;500ms p95</td></tr>
+            <tr><td>Error Rate</td><td>% of requests returning 5xx</td><td>5xx / total × 100</td><td>&lt;0.1%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="metrics-section">
+      <h3>Storage & Database</h3>
+      <div class="table-wrap">
+        <table class="comparison-table">
+          <thead><tr><th>Metric</th><th>What it measures</th><th>How to compute</th><th>Target</th></tr></thead>
+          <tbody>
+            <tr><td>Storage Utilisation</td><td>Used vs provisioned capacity</td><td>Used GB / Provisioned GB</td><td>&lt;80% before scaling</td></tr>
+            <tr><td>DB Read/Write IOPS</td><td>DB throughput vs provisioned</td><td>CloudWatch DatabaseConnections + IOPS</td><td>Below provisioned limit</td></tr>
+            <tr><td>Query Latency (p99)</td><td>Worst-case query response time</td><td>DB slow query log percentiles</td><td>&lt;100ms for OLTP</td></tr>
+            <tr><td>Replication Lag</td><td>Read replica freshness</td><td>ReplicaLag seconds</td><td>&lt;5s for most workloads</td></tr>
+            <tr><td>Object Storage Request Rate</td><td>GET/PUT throughput</td><td>S3/GCS request metrics</td><td>Within bucket limits</td></tr>
+            <tr><td>Backup Success Rate</td><td>% of backups completing</td><td>Successful / scheduled backups</td><td>100%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="metrics-section">
+      <h3>Networking & Availability</h3>
+      <div class="table-wrap">
+        <table class="comparison-table">
+          <thead><tr><th>Metric</th><th>Frequency</th><th>Alert threshold</th><th>Indicates</th></tr></thead>
+          <tbody>
+            <tr><td>Load Balancer Request Rate</td><td>Continuous</td><td>+50% spike in 1 min</td><td>Traffic anomaly / DDoS</td></tr>
+            <tr><td>CDN Cache Hit Rate</td><td>Daily</td><td>Drop &gt;10%</td><td>Cache invalidation or new content</td></tr>
+            <tr><td>VPN/Direct Connect Throughput</td><td>Continuous</td><td>&gt;80% saturation</td><td>Capacity upgrade needed</td></tr>
+            <tr><td>DNS Resolution Latency</td><td>Synthetic checks</td><td>&gt;100ms avg</td><td>DNS misconfiguration</td></tr>
+            <tr><td>Service Availability (SLA)</td><td>Continuous</td><td>Below contracted SLA</td><td>Credit-eligible incident</td></tr>
+            <tr><td>Packet Loss</td><td>Continuous</td><td>&gt;0.1%</td><td>Network degradation</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="metrics-section">
+      <h3>Cost & FinOps</h3>
+      <div class="table-wrap">
+        <table class="comparison-table">
+          <thead><tr><th>Metric</th><th>Frequency</th><th>Alert threshold</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td>Monthly Spend vs Budget</td><td>Daily</td><td>&gt;80% of monthly budget by day 20</td><td>Review top services, kill idle resources</td></tr>
+            <tr><td>Cost per Unit (CPE)</td><td>Weekly</td><td>+20% week-over-week</td><td>Right-size or architectural review</td></tr>
+            <tr><td>Reserved Instance Coverage</td><td>Monthly</td><td>&lt;70% RI coverage</td><td>Purchase more reservations</td></tr>
+            <tr><td>Idle Resource Count</td><td>Daily</td><td>&gt;5% of fleet idle</td><td>Auto-stop or terminate idle instances</td></tr>
+            <tr><td>Untagged Resource %</td><td>Weekly</td><td>&gt;5% untagged</td><td>Enforce tagging policy</td></tr>
+            <tr><td>Egress Cost %</td><td>Monthly</td><td>&gt;20% of total bill</td><td>Review architecture, use CDN, co-locate</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="metrics-section">
+      <h3>Security Metrics</h3>
+      <div class="table-wrap">
+        <table class="comparison-table">
+          <thead><tr><th>Metric</th><th>Frequency</th><th>Alert threshold</th><th>Indicates</th></tr></thead>
+          <tbody>
+            <tr><td>Failed Login Attempts</td><td>Continuous</td><td>&gt;10 failures in 5 min per user</td><td>Credential stuffing / brute force</td></tr>
+            <tr><td>Privilege Escalation Events</td><td>Continuous</td><td>Any event</td><td>Potential lateral movement</td></tr>
+            <tr><td>Public Bucket / Resource Count</td><td>Daily</td><td>&gt;0 unintended public resources</td><td>Data exposure risk</td></tr>
+            <tr><td>Secret Rotation Age</td><td>Weekly</td><td>Secrets &gt;90 days old</td><td>Rotation policy violation</td></tr>
+            <tr><td>Security Finding Severity (High+)</td><td>Continuous</td><td>Any critical/high finding</td><td>Immediate remediation needed</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ ABOUT ═══ -->
+  <div class="tab-panel" id="tab-about">
+    <div class="section-header">
+      <span class="section-title">About This Guide</span>
+      <span class="section-sub">A living reference for engineers, architects, and practitioners working with cloud platforms.</span>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-card"><div class="about-icon">🗂️</div><h4>How to use it</h4><p>Browse all 30 topics from <strong>All Topics</strong>, or jump to a domain via the top navigation. Click any card to expand the full deep-dive with comparisons and decision frameworks. Use the search bar to find topics instantly.</p></div>
+      <div class="about-card"><div class="about-icon">✅</div><h4>Before you deploy</h4><p>Head to the <strong>Checklists</strong> tab and work through the pre-production, security, and cost-optimisation checklists. Each item is clickable — track progress before every launch.</p></div>
+      <div class="about-card"><div class="about-icon">💰</div><h4>Estimate your costs</h4><p>The <strong>Cost Hub</strong> has interactive VM and storage calculators. Adjust sliders to model your workload across AWS, GCP, and Azure — with reserved and spot pricing factored in.</p></div>
+      <div class="about-card"><div class="about-icon">📊</div><h4>What to measure</h4><p>The <strong>Metrics</strong> tab covers compute, storage, networking, cost, and security KPIs — with target values and alert thresholds for production systems.</p></div>
+      <div class="about-card"><div class="about-icon">☁️</div><h4>Multi-cloud coverage</h4><p>Every topic covers all three major providers — <span class="text-aws">AWS</span>, <span class="text-gcp">GCP</span>, and <span class="text-azure">Azure</span> — with equivalent services, trade-offs, and decision guidance.</p></div>
+      <div class="about-card"><div class="about-icon">🔄</div><h4>Living document</h4><p>This guide is designed to stay current. Price fields in the Cost Hub are editable so you can update them as providers change their pricing.</p></div>
+    </div>
+
+    <h3 style="font-family:var(--font-head);font-size:0.95rem;font-weight:700;margin-bottom:1rem;">Coverage Map</h3>
+    <div class="table-wrap">
+      <table class="coverage-table">
+        <thead><tr><th>Domain</th><th>Topics</th><th>Depth</th></tr></thead>
+        <tbody>
+          <tr><td>Foundation & Cloud Concepts</td><td>Cloud models, global infrastructure, regions & AZs, pricing models, shared responsibility</td><td>Full deep-dive with comparisons</td></tr>
+          <tr><td>Compute Services</td><td>Virtual machines, containers & Kubernetes, serverless, managed runtimes, auto-scaling</td><td>Full deep-dive with decision guides</td></tr>
+          <tr><td>Storage, Databases & Data</td><td>Object storage, block storage, relational DB, NoSQL, data warehouses, streaming</td><td>Full deep-dive with code patterns</td></tr>
+          <tr><td>Networking & Content Delivery</td><td>VPCs, subnets, load balancers, DNS, CDN, private connectivity, service mesh</td><td>Full deep-dive with architecture diagrams</td></tr>
+          <tr><td>Security, Identity & Compliance</td><td>IAM, encryption, secrets management, compliance frameworks, zero-trust, CSPM</td><td>Full deep-dive with code patterns</td></tr>
+          <tr><td>Architecture & Operations</td><td>Well-Architected, IaC, CI/CD, observability, disaster recovery, FinOps</td><td>Full deep-dive with frameworks</td></tr>
+          <tr><td>Cost Hub</td><td>VM calculator, storage calculator, pricing reference, optimisation strategies</td><td>Interactive calculators</td></tr>
+          <tr><td>Checklists</td><td>Pre-production, security hardening, cost optimisation, DR readiness</td><td>Interactive with progress tracking</td></tr>
+          <tr><td>Metrics</td><td>Compute, storage, networking, cost, security — with targets and thresholds</td><td>Tables with targets & alert thresholds</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1rem;">
+      <a href="https://vinitmetange.github.io/Agentic_Ai_Guide/" target="_blank" class="btn-share">🤖 Agentic AI Field Guide</a>
+      <a href="https://aws.amazon.com/architecture" target="_blank" class="btn-share">AWS Architecture Center</a>
+      <a href="https://cloud.google.com/architecture" target="_blank" class="btn-share">GCP Architecture Center</a>
+      <a href="https://learn.microsoft.com/en-us/azure/architecture" target="_blank" class="btn-share">Azure Architecture Center</a>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  The Cloud Platforms Field Guide — v1.0, 2026 — Free to share and reference<br>
+  A companion to the <a href="https://vinitmetange.github.io/Agentic_Ai_Guide/" target="_blank">Agentic AI Field Guide</a> by Vinit Metange
+</footer>
+
+<script>
+// ──────────────────────────────────────────────
+// DATA
+// ──────────────────────────────────────────────
+const TOPICS = [
+  // FOUNDATION
+  {
+    id: 'cloud-models', domain: 'foundation',
+    icon: '🏗️', accent: '#7bc4ff',
+    title: 'Cloud Service Models',
+    desc: 'IaaS, PaaS, SaaS, FaaS, and when to use each layer of the cloud stack.',
+    tags: ['IaaS','PaaS','SaaS','FaaS','responsibility'],
+    detail: {
+      lead: 'Choosing the right service model determines how much infrastructure you manage versus how much you get as a managed service.',
+      sections: [
+        {
+          title: 'The Service Model Spectrum',
+          body: `Cloud services exist on a spectrum from full infrastructure control to fully managed platforms. The key trade-off: control vs. operational overhead.<br><br>
+<strong>IaaS (Infrastructure as a Service)</strong> — You get raw VMs, networking, and storage. You manage OS, runtime, middleware, and application. Maximum control, maximum responsibility.<br><br>
+<strong>PaaS (Platform as a Service)</strong> — The provider manages OS, runtime, and middleware. You focus on app code and data. Faster development, less tuning.<br><br>
+<strong>SaaS (Software as a Service)</strong> — Fully managed applications. You configure, not build. Examples: Salesforce, Google Workspace.<br><br>
+<strong>FaaS / Serverless</strong> — You write individual functions; the provider handles everything else including scaling. Pure pay-per-invocation.`
+        },
+        {
+          title: 'Comparison Across Providers',
+          table: {
+            headers: ['Layer', 'AWS', 'GCP', 'Azure'],
+            rows: [
+              ['IaaS VM', 'EC2', 'Compute Engine', 'Virtual Machines'],
+              ['PaaS App Runtime', 'Elastic Beanstalk', 'App Engine', 'App Service'],
+              ['Containers (managed)', 'ECS / EKS', 'Cloud Run / GKE', 'ACI / AKS'],
+              ['FaaS', 'Lambda', 'Cloud Functions / Cloud Run', 'Azure Functions'],
+              ['SaaS DB', 'RDS', 'Cloud SQL', 'Azure SQL'],
+            ]
+          }
+        },
+        {
+          title: 'Decision Framework',
+          decision: {
+            q: 'What level of control do you need?',
+            opts: [
+              { cond: 'Need custom OS, specific kernel, GPU drivers', ans: '→ IaaS (EC2 / Compute Engine / Azure VM)' },
+              { cond: 'Building an app, don\'t want to manage servers', ans: '→ PaaS (App Engine / App Service / Beanstalk)' },
+              { cond: 'Event-driven, intermittent, stateless tasks', ans: '→ FaaS (Lambda / Cloud Functions)' },
+              { cond: 'Running containerised workloads at scale', ans: '→ Managed Kubernetes (EKS / GKE / AKS)' },
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    id: 'global-infra', domain: 'foundation',
+    icon: '🌐', accent: '#4d9fff',
+    title: 'Global Infrastructure',
+    desc: 'Regions, Availability Zones, edge locations, and how to architect for resilience.',
+    tags: ['regions','AZs','edge','latency','resilience'],
+    detail: {
+      lead: 'Cloud infrastructure is physically distributed. Understanding its topology is essential for designing highly available, low-latency systems.',
+      sections: [
+        {
+          title: 'Key Concepts',
+          body: `<strong>Region</strong>: A geographic area containing multiple, isolated data centers. Data sovereignty and latency drive region selection. AWS has 30+, GCP 35+, Azure 60+ regions globally.<br><br>
+<strong>Availability Zone (AZ)</strong>: Isolated data centers within a region, connected by low-latency private links. Deploying across ≥2 AZs gives high availability against single-DC failures. Each region typically has 2–6 AZs.<br><br>
+<strong>Edge Locations / PoPs</strong>: Points of presence for CDN (CloudFront, Cloud CDN, Azure CDN) and DNS. Hundreds worldwide, used for caching and low-latency content delivery — not for running compute.<br><br>
+<strong>Local Zones / Wavelength</strong>: AWS Local Zones place compute closer to population centers. Wavelength embeds compute in telecom networks for ultra-low latency mobile/5G apps.`
+        },
+        {
+          title: 'Provider Counts (approx. 2026)',
+          table: {
+            headers: ['Provider', 'Regions', 'AZs', 'Edge Locations', 'Notes'],
+            rows: [
+              ['AWS', '30+', '95+', '400+', 'Longest track record; most services'],
+              ['GCP', '35+', '100+', '200+', 'Strong in APAC; best network backbone'],
+              ['Azure', '60+', '130+', '190+', 'Best enterprise/hybrid coverage'],
+            ]
+          }
+        },
+        {
+          title: 'Choosing a Region',
+          body: `<strong>Data residency</strong>: GDPR, HIPAA, and local regulations may mandate data stays in a specific country/region.<br><br>
+<strong>Latency to users</strong>: Pick the region closest to your primary user base. Run synthetic monitoring to verify.<br><br>
+<strong>Service availability</strong>: Not all services are available in all regions. Check provider docs — newer regions often have limited service sets.<br><br>
+<strong>Pricing</strong>: Same service can vary 10–20% by region (us-east-1 is typically cheapest on AWS).`
+        }
+      ]
+    }
+  },
+  {
+    id: 'pricing-models', domain: 'foundation',
+    icon: '💲', accent: '#ffd166',
+    title: 'Pricing Models',
+    desc: 'On-demand, reserved, spot/preemptible, committed use, and free tier — when each saves money.',
+    tags: ['on-demand','reserved','spot','committed-use','savings-plans'],
+    detail: {
+      lead: 'Cloud providers offer multiple pricing tiers. Matching the right model to your workload can cut costs by 60–90%.',
+      sections: [
+        {
+          title: 'Pricing Model Comparison',
+          table: {
+            headers: ['Model', 'Discount vs On-Demand', 'Commitment', 'Best for', 'Interruption risk'],
+            rows: [
+              ['On-Demand', 'None (baseline)', 'None', 'Unpredictable, short-term', 'None'],
+              ['Reserved / RI (1yr)', '~30–40%', '1 year, upfront or monthly', 'Steady-state production', 'None'],
+              ['Reserved / RI (3yr)', '~50–65%', '3 years, all upfront', 'Long-lived stable workloads', 'None'],
+              ['Savings Plans (AWS)', '~20–66%', '1–3 yr, flexible instance family', 'Mixed compute usage', 'None'],
+              ['Committed Use (GCP)', '~25–55%', '1–3 yr, resource-based', 'Steady GCP workloads', 'None'],
+              ['Spot / Preemptible', '~60–90%', 'None', 'Batch, stateless, fault-tolerant', 'High (2-min warning)'],
+            ]
+          }
+        },
+        {
+          title: 'Spot / Preemptible Best Practices',
+          code: `# Handle spot interruption gracefully (AWS example)
+# Poll instance metadata for interruption notice
+import requests, time, signal, sys
+
+METADATA_URL = "http://169.254.169.254/latest/meta-data/spot/termination-time"
+
+def check_termination():
+    try:
+        r = requests.get(METADATA_URL, timeout=1)
+        if r.status_code == 200:
+            return True  # 2-min warning received
+    except:
+        pass
+    return False
+
+# In your workload loop:
+while True:
+    if check_termination():
+        # Checkpoint state, gracefully drain
+        save_checkpoint()
+        sys.exit(0)
+    process_batch_chunk()
+    time.sleep(5)`
+        },
+        {
+          title: 'Optimisation Strategy',
+          body: `<strong>Baseline</strong>: Cover minimum always-on capacity with Reserved Instances or Committed Use.<br><br>
+<strong>Burst</strong>: Handle variable load with on-demand instances that scale in/out automatically.<br><br>
+<strong>Batch</strong>: Run fault-tolerant batch jobs exclusively on Spot/Preemptible — mix instance types and AZs to reduce interruption probability.<br><br>
+<strong>Dev/Test</strong>: Schedule auto-stop outside business hours. Dev environments running 8hrs/day cost 67% less than always-on.`
+        }
+      ]
+    }
+  },
+  {
+    id: 'shared-responsibility', domain: 'foundation',
+    icon: '🤝', accent: '#2dd4a0',
+    title: 'Shared Responsibility Model',
+    desc: 'What the cloud provider secures vs. what you own — and the grey areas that cause incidents.',
+    tags: ['security','compliance','ownership','model'],
+    detail: {
+      lead: 'Every major breach in the cloud traces back to a misunderstanding of who owns what. The shared responsibility model is not optional reading.',
+      sections: [
+        {
+          title: 'The Dividing Line',
+          body: `<strong>Provider always owns</strong>: Physical data centers, hardware, hypervisor, managed service software, global network infrastructure, physical security.<br><br>
+<strong>Customer always owns</strong>: Data, IAM user permissions, data classification, network traffic encryption in transit (app-layer), client-side encryption, applications you deploy.<br><br>
+<strong>Shared / varies by service model</strong>:<br>
+— <em>IaaS</em>: Customer owns OS patching, firewall rules, runtime security<br>
+— <em>PaaS</em>: Provider owns OS + runtime; customer owns app code + config<br>
+— <em>SaaS</em>: Provider owns nearly everything; customer owns access control + data`
+        },
+        {
+          title: 'Common Mistakes',
+          body: `❌ <strong>S3/GCS/Blob bucket left public</strong> — the provider doesn't restrict this by default (though AWS now blocks public access by default on new buckets). Customer must configure.<br><br>
+❌ <strong>Default VPC security groups too permissive</strong> — provider creates default SGs that allow outbound traffic; customer must restrict inbound rules.<br><br>
+❌ <strong>No MFA on root/admin accounts</strong> — providers don't enforce MFA. Customer must enable it.<br><br>
+❌ <strong>Unencrypted data at rest</strong> — providers offer encryption but often don't enable it by default on all services. Check every new service you adopt.`,
+          callout: { type: 'danger', text: '🚨 "The cloud is secure" ≠ "your workload in the cloud is secure." Security in the cloud is a joint obligation.' }
+        }
+      ]
+    }
+  },
+  {
+    id: 'well-architected', domain: 'foundation',
+    icon: '🏛️', accent: '#b57bee',
+    title: 'Well-Architected Frameworks',
+    desc: 'The five pillars across AWS, GCP, and Azure — and how to use them in design reviews.',
+    tags: ['pillars','reliability','security','performance','cost','operations'],
+    detail: {
+      lead: 'All three major providers publish architectural best-practice frameworks. The principles converge even if the terminology differs.',
+      sections: [
+        {
+          title: 'The Five Pillars (AWS WAF)',
+          body: `<strong>1. Operational Excellence</strong>: Automate operations, monitor workloads, run post-mortems, iterate on procedures.<br><br>
+<strong>2. Security</strong>: Implement identity foundation, enable traceability, apply security at all layers, protect data in transit and at rest, prepare for security events.<br><br>
+<strong>3. Reliability</strong>: Recover from failure, dynamically acquire resources, mitigate disruption. Design for failure. Test recovery procedures.<br><br>
+<strong>4. Performance Efficiency</strong>: Use advanced technologies, go global in minutes, use serverless architectures, experiment more often.<br><br>
+<strong>5. Cost Optimisation</strong>: Adopt consumption model, measure overall efficiency, stop spending on undifferentiated heavy lifting, analyse and attribute expenditure.`
+        },
+        {
+          title: 'Framework Equivalents',
+          table: {
+            headers: ['Pillar', 'AWS WAF', 'GCP', 'Azure'],
+            rows: [
+              ['Framework name', 'Well-Architected Framework', 'Google Cloud Architecture Framework', 'Azure Well-Architected Framework'],
+              ['Pillars count', '5 (+ Sustainability)', '6', '5'],
+              ['Tool / assessment', 'AWS Well-Architected Tool', 'Architecture Framework review guide', 'Azure Advisor'],
+              ['IaC templates', 'CloudFormation/CDK best practices', 'Deployment Manager / Terraform', 'ARM / Bicep / Terraform'],
+            ]
+          }
+        }
+      ]
+    }
+  },
+
+  // COMPUTE
+  {
+    id: 'virtual-machines', domain: 'compute',
+    icon: '🖥️', accent: '#ff9500',
+    title: 'Virtual Machines',
+    desc: 'Instance families, sizing, auto-scaling groups, placement groups, and right-sizing strategies.',
+    tags: ['EC2','Compute Engine','Azure VM','sizing','auto-scaling'],
+    detail: {
+      lead: 'VMs are the foundation of most cloud workloads. Choosing the right instance family is the single highest-impact cost and performance decision.',
+      sections: [
+        {
+          title: 'Instance Family Categories',
+          table: {
+            headers: ['Category', 'AWS', 'GCP', 'Azure', 'Best for'],
+            rows: [
+              ['General Purpose', 'm5/m6/m7', 'n2-standard', 'D-series', 'Web servers, small DBs, dev'],
+              ['Compute Optimised', 'c6/c7', 'c2', 'F-series', 'CPU-bound, HPC, batch'],
+              ['Memory Optimised', 'r6/r7/x2', 'm2/m3', 'E/M-series', 'In-memory DBs, SAP HANA'],
+              ['Storage Optimised', 'i3/i4/d3', 'n2d w/ local SSD', 'L-series', 'High IOPS, Redis, Cassandra'],
+              ['GPU / Accelerated', 'p4/p5, g5', 'a2/a3 (A100)', 'NC/ND/NV', 'ML training, rendering'],
+              ['Arm (cost efficient)', 'm7g (Graviton3)', 'T2A (Ampere)', 'Dpdsv5 (Ampere)', 'Scale-out, microservices'],
+            ]
+          }
+        },
+        {
+          title: 'Auto-Scaling Best Practices',
+          body: `<strong>Target tracking</strong> (preferred): Set a metric target (e.g., CPU at 60%) and let the scaler determine the action. Simpler and more reactive than step scaling.<br><br>
+<strong>Predictive scaling</strong>: AWS ASG and Azure VMSS support ML-based predictive scaling for workloads with predictable daily patterns.<br><br>
+<strong>Cool-down periods</strong>: Set scale-in cool-down longer (10–15 min) than scale-out cool-down (2–5 min) to avoid thrashing.<br><br>
+<strong>Mixed instance types</strong>: Use 2+ instance types in your ASG to increase spot availability and reduce interruption probability.`
+        },
+        {
+          title: 'Right-Sizing Workflow',
+          code: `# AWS Cost Explorer right-sizing recommendations via CLI
+aws ce get-rightsizing-recommendation \\
+  --service EC2 \\
+  --configuration '{"RecommendationTarget":"SAME_INSTANCE_FAMILY","BenefitsConsidered":true}'
+
+# GCP: use recommender API
+gcloud recommender recommendations list \\
+  --recommender=google.compute.instance.MachineTypeRecommender \\
+  --location=us-central1-a \\
+  --project=my-project
+
+# Rule of thumb: if p95 CPU < 25% for 2 weeks → downsize 1 tier`
+        }
+      ]
+    }
+  },
+  {
+    id: 'containers-kubernetes', domain: 'compute',
+    icon: '📦', accent: '#4285f4',
+    title: 'Containers & Kubernetes',
+    desc: 'Docker basics, EKS vs GKE vs AKS, node pools, cluster autoscaler, and Helm patterns.',
+    tags: ['Docker','Kubernetes','EKS','GKE','AKS','Helm'],
+    detail: {
+      lead: 'Kubernetes has become the de-facto standard for running containerised workloads at scale. All major clouds offer managed control planes.',
+      sections: [
+        {
+          title: 'Managed Kubernetes Comparison',
+          table: {
+            headers: ['Feature', 'AWS EKS', 'GCP GKE', 'Azure AKS'],
+            rows: [
+              ['Control plane cost', '$0.10/hr/cluster', 'Free (Standard) / $0.10/hr (Enterprise)', 'Free'],
+              ['Autopilot/serverless nodes', 'Fargate node groups', 'Autopilot mode', 'Virtual Node (ACI)'],
+              ['Cluster autoscaler', 'Karpenter (recommended)', 'Built-in + Karpenter', 'Cluster Autoscaler'],
+              ['Node OS default', 'Amazon Linux 2', 'Container-Optimised OS', 'Ubuntu / AzureLinux'],
+              ['Upgrade strategy', 'Manual or managed', 'Automated channel', 'Automated channels'],
+              ['Service mesh', 'App Mesh / Istio', 'Traffic Director / Istio', 'Open Service Mesh'],
+            ]
+          }
+        },
+        {
+          title: 'Key Kubernetes Objects',
+          code: `# Minimal production Deployment with resource limits
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-server
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: api-server
+  template:
+    metadata:
+      labels:
+        app: api-server
+    spec:
+      containers:
+      - name: api
+        image: myrepo/api:v1.2.3   # pin digest in production
+        resources:
+          requests:
+            cpu: "250m"
+            memory: "256Mi"
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 10
+          periodSeconds: 5`
+        }
+      ]
+    }
+  },
+  {
+    id: 'serverless', domain: 'compute',
+    icon: '⚡', accent: '#2dd4a0',
+    title: 'Serverless & FaaS',
+    desc: 'Lambda, Cloud Functions, Azure Functions — cold starts, concurrency, event sources, and anti-patterns.',
+    tags: ['Lambda','Cloud Functions','event-driven','cold start','concurrency'],
+    detail: {
+      lead: 'Serverless abstracts infrastructure entirely. You pay per invocation with automatic scaling to zero — but cold starts and concurrency limits require careful design.',
+      sections: [
+        {
+          title: 'Provider Comparison',
+          table: {
+            headers: ['Feature', 'AWS Lambda', 'GCP Cloud Run', 'Azure Functions'],
+            rows: [
+              ['Max execution time', '15 minutes', '60 minutes (request)', '60 min (Consumption)'],
+              ['Max memory', '10 GB', '32 GB', '14 GB'],
+              ['Cold start', '~100–500ms (warm)', '~500ms–2s', '~200ms–1s'],
+              ['Concurrency model', 'Per-function limit', 'Per-service concurrency', 'Per-host limit'],
+              ['Free tier', '1M req + 400K GB-s/mo', '2M req/mo', '1M req/mo'],
+              ['Pricing', '$0.20/1M req + $0.0000166/GB-s', '$0.40/1M req + compute', '$0.20/1M req + compute'],
+            ]
+          }
+        },
+        {
+          title: 'Cold Start Mitigation',
+          body: `<strong>Provisioned Concurrency (Lambda)</strong>: Pre-warm N instances to eliminate cold starts for latency-sensitive paths. Costs apply even when idle.<br><br>
+<strong>Minimum Instances (Cloud Run)</strong>: Keep ≥1 instance warm. Billed at idle rate but eliminates first-request latency.<br><br>
+<strong>Keep dependencies lean</strong>: Lambda cold start = package init + runtime init + function init. A 50MB deployment package cold-starts 5× slower than a 5MB one.<br><br>
+<strong>Avoid VPC unless required</strong>: Functions inside a VPC incur ENI attachment latency (+300–700ms on first call). Use VPC only for private resource access.`
+        },
+        {
+          title: 'When NOT to Use Serverless',
+          body: `❌ Long-running tasks (&gt;15 min for Lambda)<br>
+❌ Workloads requiring local state persistence between calls<br>
+❌ High-throughput, latency-sensitive applications (&lt;10ms p99 requirement)<br>
+❌ When you need tight control over runtime environment<br>
+✅ Use serverless for: event processing, webhooks, scheduled jobs, ETL triggers, API backends with variable traffic`
+        }
+      ]
+    }
+  },
+  {
+    id: 'autoscaling', domain: 'compute',
+    icon: '📈', accent: '#ffd166',
+    title: 'Auto-Scaling Strategies',
+    desc: 'Horizontal vs vertical scaling, target tracking, predictive scaling, and scale-to-zero patterns.',
+    tags: ['HPA','VPA','target tracking','predictive','KEDA'],
+    detail: {
+      lead: 'Proper auto-scaling is the single most impactful operational lever for both cost and reliability.',
+      sections: [
+        {
+          title: 'Scaling Dimensions',
+          body: `<strong>Horizontal scaling (scale-out)</strong>: Add/remove instances. Preferred for stateless workloads. No downtime.<br><br>
+<strong>Vertical scaling (scale-up)</strong>: Resize instance. Requires restart on most platforms. Use for stateful workloads that can\'t distribute easily (legacy databases).<br><br>
+<strong>Kubernetes HPA</strong>: Scales pod count based on CPU, memory, or custom metrics (via metrics-server or KEDA).<br><br>
+<strong>Kubernetes VPA</strong>: Adjusts CPU/memory requests on pods. Useful for right-sizing but may cause restarts. Don\'t use HPA and VPA together on the same metric.`
+        },
+        {
+          title: 'KEDA — Event-Driven Autoscaling',
+          code: `# Scale a deployment based on SQS queue depth
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: sqs-consumer-scaler
+spec:
+  scaleTargetRef:
+    name: sqs-consumer
+  minReplicaCount: 0       # scale to zero when queue empty
+  maxReplicaCount: 50
+  cooldownPeriod: 300
+  triggers:
+  - type: aws-sqs-queue
+    metadata:
+      queueURL: https://sqs.us-east-1.amazonaws.com/123/my-queue
+      queueLength: "10"    # 1 replica per 10 messages
+      awsRegion: us-east-1`
+        }
+      ]
+    }
+  },
+
+  // STORAGE
+  {
+    id: 'object-storage', domain: 'storage',
+    icon: '🗄️', accent: '#ff9500',
+    title: 'Object Storage',
+    desc: 'S3 vs GCS vs Azure Blob — storage classes, lifecycle policies, versioning, and cross-region replication.',
+    tags: ['S3','GCS','Blob Storage','lifecycle','versioning'],
+    detail: {
+      lead: 'Object storage is the backbone of cloud data architecture — cheap, durable, and infinitely scalable. Getting the lifecycle and access patterns right dramatically cuts costs.',
+      sections: [
+        {
+          title: 'Storage Class Comparison',
+          table: {
+            headers: ['Class', 'AWS S3', 'GCP Cloud Storage', 'Azure Blob', 'Min storage days', 'Retrieval'],
+            rows: [
+              ['Hot / Standard', 'S3 Standard ($0.023/GB)', 'Standard ($0.020/GB)', 'Hot ($0.018/GB)', 'None', 'Free'],
+              ['Infrequent Access', 'S3-IA ($0.0125/GB)', 'Nearline ($0.010/GB)', 'Cool ($0.01/GB)', '30 days', '$0.01/GB'],
+              ['Archive', 'Glacier Instant ($0.004/GB)', 'Coldline ($0.004/GB)', 'Cold ($0.0045/GB)', '90 days', '$0.02/GB'],
+              ['Deep Archive', 'Glacier Deep ($0.00099/GB)', 'Archive ($0.0012/GB)', 'Archive ($0.001/GB)', '180 days', '$0.05/GB + hrs wait'],
+            ]
+          }
+        },
+        {
+          title: 'Lifecycle Policy Example',
+          code: `# AWS S3 lifecycle policy (CloudFormation)
+LifecycleConfiguration:
+  Rules:
+    - Id: intelligent-tiering-rule
+      Status: Enabled
+      Transitions:
+        - TransitionInDays: 30
+          StorageClass: STANDARD_IA
+        - TransitionInDays: 90
+          StorageClass: GLACIER_IR
+        - TransitionInDays: 365
+          StorageClass: DEEP_ARCHIVE
+      NoncurrentVersionExpiration:
+        NoncurrentDays: 90
+      AbortIncompleteMultipartUpload:
+        DaysAfterInitiation: 7`
+        },
+        {
+          title: 'Cross-Region Replication',
+          body: `Use CRR for: compliance (data residency requirements), disaster recovery, and reducing latency for geographically distributed users.<br><br>
+<strong>AWS S3 CRR</strong>: Requires versioning enabled on source. Replicates new objects; existing objects require S3 Batch.<br><br>
+<strong>Cost</strong>: Replication costs PUT + egress from source region. At large scale, consider S3 Transfer Acceleration or Direct Connect instead.`,
+          callout: { type: 'warn', text: '⚠️ Egress costs for replication can exceed storage costs at petabyte scale. Always calculate both.' }
+        }
+      ]
+    }
+  },
+  {
+    id: 'databases', domain: 'storage',
+    icon: '🗃️', accent: '#4285f4',
+    title: 'Managed Databases',
+    desc: 'RDS vs Cloud SQL vs Azure SQL, read replicas, Multi-AZ, Aurora, and database selection guide.',
+    tags: ['RDS','Cloud SQL','Aurora','PostgreSQL','MySQL','Multi-AZ'],
+    detail: {
+      lead: 'Choosing the wrong database type is one of the hardest mistakes to fix. Get the data model right first, then choose the engine.',
+      sections: [
+        {
+          title: 'Database Category Guide',
+          table: {
+            headers: ['Type', 'Use when', 'AWS', 'GCP', 'Azure'],
+            rows: [
+              ['Relational (OLTP)', 'ACID transactions, complex queries, schema-driven', 'RDS / Aurora', 'Cloud SQL', 'Azure SQL / Flexible Server'],
+              ['Key-Value', 'Session data, caching, high-throughput simple ops', 'DynamoDB / ElastiCache', 'Firestore / Memorystore', 'Cosmos DB / Cache for Redis'],
+              ['Document', 'Flexible schema, JSON documents, hierarchical data', 'DynamoDB / DocumentDB', 'Firestore', 'Cosmos DB (Mongo API)'],
+              ['Wide-column', 'Time-series, IoT, massive write throughput', 'Keyspaces (Cassandra)', 'Bigtable', 'Cosmos DB (Cassandra API)'],
+              ['Data Warehouse (OLAP)', 'Analytics, BI, large-scale aggregations', 'Redshift', 'BigQuery', 'Synapse Analytics'],
+              ['Graph', 'Relationship traversal, social graphs, fraud detection', 'Neptune', 'No native; use partner', 'Cosmos DB (Gremlin API)'],
+            ]
+          }
+        },
+        {
+          title: 'RDS Multi-AZ vs Read Replica',
+          body: `<strong>Multi-AZ</strong>: Synchronous replication to standby in another AZ. Automatic failover in 1–2 min. For <em>availability</em>, not performance. You cannot read from the standby.<br><br>
+<strong>Read Replica</strong>: Asynchronous replication. Readable. For <em>read scaling and reporting</em>. Can be promoted to primary manually in DR scenarios. Replica lag must be monitored.<br><br>
+<strong>Aurora Global DB</strong>: Cross-region replication with &lt;1s RPO and &lt;1 min RTO. Best option for multi-region active-passive setups.`
+        }
+      ]
+    }
+  },
+  {
+    id: 'nosql', domain: 'storage',
+    icon: '📋', accent: '#2dd4a0',
+    title: 'NoSQL & NewSQL',
+    desc: 'DynamoDB, Firestore, Cosmos DB — partition keys, hot partitions, consistency models, and scaling.',
+    tags: ['DynamoDB','Firestore','Cosmos DB','partition key','eventual consistency'],
+    detail: {
+      lead: 'NoSQL databases trade ACID guarantees for horizontal scalability. Getting the data model right is 10× more important than in relational databases.',
+      sections: [
+        {
+          title: 'Partition Key Design (DynamoDB)',
+          body: `The partition key determines which partition stores your data. A poor choice creates hot partitions — one shard handles all traffic while others sit idle.<br><br>
+<strong>Good partition keys</strong>: User ID, device ID, order ID — high cardinality, evenly distributed writes.<br><br>
+<strong>Bad partition keys</strong>: Status field (e.g., "PENDING"), date (all today's writes go to one partition), boolean flags.<br><br>
+<strong>Write sharding</strong>: If you must use a low-cardinality key, append a random suffix (1–N) to the partition key and scatter-gather on reads.`
+        },
+        {
+          title: 'Consistency Models',
+          table: {
+            headers: ['Level', 'Description', 'Use case', 'Cost'],
+            rows: [
+              ['Strong consistency', 'Always reads latest write', 'Financial, inventory', '2× read cost (DynamoDB)'],
+              ['Bounded staleness', 'Reads lag by at most K writes or T seconds', 'Global apps tolerating slight lag', 'Medium'],
+              ['Session consistency', 'Consistent within a client session', 'User profiles, shopping cart', 'Low'],
+              ['Eventual consistency', 'Will converge eventually', 'Social feeds, analytics', 'Lowest'],
+            ]
+          }
+        },
+        {
+          title: 'DynamoDB Capacity Modes',
+          code: `# Provisioned: predictable workloads — set RCU/WCU explicitly
+# On-Demand: unpredictable/spiky — pay per request (2.5x more per unit)
+
+# Switch modes via AWS CLI (max once per 24h)
+aws dynamodb update-table \\
+  --table-name MyTable \\
+  --billing-mode PAY_PER_REQUEST   # or PROVISIONED
+
+# Enable auto-scaling for provisioned mode
+aws application-autoscaling register-scalable-target \\
+  --service-namespace dynamodb \\
+  --resource-id "table/MyTable" \\
+  --scalable-dimension "dynamodb:table:WriteCapacityUnits" \\
+  --min-capacity 5 \\
+  --max-capacity 1000`
+        }
+      ]
+    }
+  },
+  {
+    id: 'data-streaming', domain: 'storage',
+    icon: '🌊', accent: '#b57bee',
+    title: 'Data Streaming & Messaging',
+    desc: 'Kafka, Kinesis, Pub/Sub, Event Hubs — stream processing, ordering, partitions, and consumer groups.',
+    tags: ['Kafka','Kinesis','Pub/Sub','Event Hubs','stream processing'],
+    detail: {
+      lead: 'Event streaming enables decoupled, real-time data pipelines. Choosing between message queues and event streams depends on your replayability and ordering needs.',
+      sections: [
+        {
+          title: 'Queue vs Stream',
+          body: `<strong>Message Queue (SQS, Cloud Tasks, Service Bus)</strong>: Messages are consumed once and deleted. Good for task distribution, work queues, point-to-point. No replay.<br><br>
+<strong>Event Stream (Kinesis, Pub/Sub, Event Hubs, Kafka)</strong>: Messages are retained for a configurable period. Multiple consumers can read independently. Supports replay, audit, and stream processing.`
+        },
+        {
+          title: 'Managed Streaming Comparison',
+          table: {
+            headers: ['Service', 'Provider', 'Kafka-compatible', 'Retention', 'Pricing model'],
+            rows: [
+              ['Amazon Kinesis', 'AWS', 'No', '24h (ext. 365d)', 'Per shard/hour + PUT'],
+              ['Amazon MSK', 'AWS', 'Yes (managed Kafka)', 'Config-driven', 'Broker instance hours'],
+              ['Cloud Pub/Sub', 'GCP', 'No', '7 days default', 'Per message byte'],
+              ['Azure Event Hubs', 'Azure', 'Yes (Kafka endpoint)', '1–90 days', 'Throughput units'],
+              ['Confluent Cloud', 'Multi-cloud', 'Yes (native)', 'Config-driven', 'CKU units'],
+            ]
+          }
+        }
+      ]
+    }
+  },
+
+  // NETWORKING
+  {
+    id: 'vpc-networking', domain: 'network',
+    icon: '🕸️', accent: '#00a8e0',
+    title: 'VPC & Subnets',
+    desc: 'CIDR design, public vs private subnets, NAT gateways, route tables, VPC peering, and Transit Gateway.',
+    tags: ['VPC','subnets','CIDR','NAT Gateway','Transit Gateway'],
+    detail: {
+      lead: 'Your VPC design is the hardest thing to change later. Over-engineer it at the start — getting CIDR ranges and subnet topology wrong can require a full rebuild.',
+      sections: [
+        {
+          title: 'CIDR Planning',
+          body: `<strong>Golden rules</strong>:<br>
+1. Use RFC 1918 ranges: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16<br>
+2. Allocate a /16 per VPC — gives 65,534 IPs and room for many subnets<br>
+3. Plan for peering: non-overlapping CIDRs across all VPCs you'll ever peer<br>
+4. Reserve /20 or larger per AZ per tier (public/private/data)<br><br>
+<strong>Example layout for a production VPC (10.0.0.0/16)</strong>:<br>
+• 10.0.0.0/20 — Public, AZ-a (4,096 IPs)<br>
+• 10.0.16.0/20 — Public, AZ-b<br>
+• 10.0.32.0/20 — Private-App, AZ-a<br>
+• 10.0.48.0/20 — Private-App, AZ-b<br>
+• 10.0.64.0/20 — Private-Data, AZ-a<br>
+• 10.0.80.0/20 — Private-Data, AZ-b`
+        },
+        {
+          title: 'NAT Gateway vs NAT Instance',
+          table: {
+            headers: ['Aspect', 'NAT Gateway', 'NAT Instance'],
+            rows: [
+              ['Management', 'Fully managed', 'You manage OS, patches'],
+              ['Bandwidth', 'Up to 100 Gbps', 'Limited by instance size'],
+              ['Availability', 'HA within AZ', 'Single point of failure unless clustered'],
+              ['Cost', '$0.045/hr + $0.045/GB', 'Instance cost + EIP, typically cheaper'],
+              ['Recommendation', 'Production', 'Dev/test only'],
+            ]
+          }
+        },
+        {
+          title: 'Hub-and-Spoke with Transit Gateway',
+          body: `For organisations with many VPCs, Transit Gateway replaces the N×(N-1) peering mesh with a hub-and-spoke topology.<br><br>
+<strong>AWS Transit Gateway</strong>: Attach VPCs, VPNs, and Direct Connect. Route tables on TGW control traffic flow between attachments.<br><br>
+<strong>GCP VPC Peering / Network Connectivity Center</strong>: GCP VPCs are global by default. NCC serves the hub-and-spoke role for hybrid connectivity.<br><br>
+<strong>Azure Virtual WAN</strong>: Managed hub-and-spoke that simplifies connectivity across VNets, on-prem, and branch offices.`
+        }
+      ]
+    }
+  },
+  {
+    id: 'load-balancing', domain: 'network',
+    icon: '⚖️', accent: '#4d9fff',
+    title: 'Load Balancing',
+    desc: 'ALB vs NLB vs GLB, health checks, sticky sessions, path-based routing, and WebSocket support.',
+    tags: ['ALB','NLB','health checks','routing','WebSocket'],
+    detail: {
+      lead: 'The load balancer tier is your first line of traffic management. Choosing between application and network layer balancing determines what routing features you get.',
+      sections: [
+        {
+          title: 'Load Balancer Types',
+          table: {
+            headers: ['Type', 'OSI Layer', 'AWS', 'GCP', 'Azure', 'Best for'],
+            rows: [
+              ['Application (HTTP/S)', 'Layer 7', 'ALB', 'Cloud Load Balancing (HTTP)', 'Application Gateway', 'Path/host routing, microservices, WebSockets'],
+              ['Network (TCP/UDP)', 'Layer 4', 'NLB', 'TCP/UDP Load Balancing', 'Load Balancer Standard', 'Ultra-low latency, static IP, non-HTTP protocols'],
+              ['Global Anycast', 'Layer 7', 'AWS Global Accelerator', 'Global HTTP(S) LB', 'Front Door', 'Multi-region, global traffic management'],
+              ['Internal', 'L4/L7', 'Internal ALB/NLB', 'Internal LB', 'Internal LB', 'Service-to-service within VPC'],
+            ]
+          }
+        },
+        {
+          title: 'Health Check Configuration',
+          code: `# AWS ALB target group health check (Terraform)
+resource "aws_lb_target_group" "api" {
+  name     = "api-tg"
+  port     = 8080
+  protocol = "HTTP"
+  vpc_id   = var.vpc_id
+
+  health_check {
+    path                = "/health"
+    healthy_threshold   = 2    # 2 consecutive successes = healthy
+    unhealthy_threshold = 3    # 3 consecutive failures = unhealthy
+    timeout             = 5
+    interval            = 10   # check every 10s
+    matcher             = "200-299"
+  }
+}`
+        }
+      ]
+    }
+  },
+  {
+    id: 'cdn-dns', domain: 'network',
+    icon: '🌍', accent: '#ff9500',
+    title: 'CDN & DNS',
+    desc: 'CloudFront vs Cloud CDN vs Azure CDN, cache strategies, TTL tuning, and Route 53 routing policies.',
+    tags: ['CloudFront','Cloud CDN','DNS','TTL','latency routing'],
+    detail: {
+      lead: 'CDN and DNS are your first and last miles of performance. Done right, they serve most of your traffic from cache and route users to the nearest healthy endpoint.',
+      sections: [
+        {
+          title: 'CDN Comparison',
+          table: {
+            headers: ['Feature', 'AWS CloudFront', 'GCP Cloud CDN', 'Azure Front Door'],
+            rows: [
+              ['Edge locations', '400+', '130+', '190+'],
+              ['Origin types', 'S3, ALB, EC2, custom HTTP', 'GCS, GCE, NEGs, custom', 'App Service, Storage, custom'],
+              ['WAF integration', 'AWS WAF (native)', 'Cloud Armor', 'Azure WAF (native)'],
+              ['Price (per 10TB/mo)', '~$0.085/GB', '~$0.08/GB', '~$0.087/GB'],
+              ['Real-time logs', 'Kinesis Firehose', 'Cloud Logging', 'Log Analytics'],
+            ]
+          }
+        },
+        {
+          title: 'DNS Routing Policies (Route 53)',
+          body: `<strong>Simple</strong>: Single resource, no health checks.<br>
+<strong>Failover</strong>: Active-passive; Route 53 health checks trigger failover to secondary.<br>
+<strong>Latency</strong>: Routes to region with lowest measured latency from the user. Best for multi-region apps.<br>
+<strong>Weighted</strong>: Split traffic by percentage. Use for canary deploys (e.g., 5% to new version).<br>
+<strong>Geolocation</strong>: Route by user country/continent. Use for data residency compliance.<br>
+<strong>Geoproximity</strong>: Route by proximity to resources; adjustable bias. Best for fine-grained geographic distribution.`
+        }
+      ]
+    }
+  },
+  {
+    id: 'private-connectivity', domain: 'network',
+    icon: '🔌', accent: '#2dd4a0',
+    title: 'Private Connectivity',
+    desc: 'VPN vs Direct Connect vs Dedicated Interconnect vs ExpressRoute — latency, bandwidth, cost trade-offs.',
+    tags: ['VPN','Direct Connect','Dedicated Interconnect','ExpressRoute','hybrid cloud'],
+    detail: {
+      lead: 'Connecting your on-premises network to the cloud securely and reliably is a foundational hybrid architecture decision.',
+      sections: [
+        {
+          title: 'Connectivity Options Compared',
+          table: {
+            headers: ['Option', 'Bandwidth', 'Latency', 'SLA', 'Monthly cost', 'Best for'],
+            rows: [
+              ['Site-to-Site VPN', 'Up to 1.25 Gbps', '20–100ms', 'None typically', '$36–72/mo + data', 'Dev/test, backup path, small sites'],
+              ['AWS Direct Connect (1G)', '1 Gbps dedicated', '&lt;10ms', '99.9%', '$220/mo port + data', 'Production hybrid, consistent performance'],
+              ['AWS Direct Connect (10G)', '10 Gbps', '&lt;5ms', '99.9%', '$1,620/mo port + data', 'High-throughput workloads, data migration'],
+              ['GCP Dedicated Interconnect', '10G/100G', '&lt;5ms', '99.9%', '$1,700+/mo', 'Large-scale hybrid GCP'],
+              ['Azure ExpressRoute', '50M–100G', '&lt;5ms', '99.95%', '$55–7,000/mo', 'Enterprise hybrid Azure'],
+            ]
+          }
+        },
+        {
+          title: 'VPN vs Dedicated Link Decision',
+          body: `Use VPN when: bandwidth &lt;1Gbps, budget-constrained, non-critical workloads, temporary/dev connectivity.<br><br>
+Use Direct Connect/Interconnect when: consistent sub-10ms latency required, moving &gt;1TB/day (egress savings offset port cost), compliance requires private connectivity, running latency-sensitive workloads (ERP, trading, real-time analytics).<br><br>
+<strong>Hybrid recommendation</strong>: Use dedicated link as primary, Site-to-Site VPN as automatic failover. Both can terminate at the same VGW/Transit Gateway.`
+        }
+      ]
+    }
+  },
+
+  // SECURITY
+  {
+    id: 'iam', domain: 'security',
+    icon: '🔑', accent: '#b57bee',
+    title: 'Identity & Access Management',
+    desc: 'IAM policies, roles, least-privilege, RBAC vs ABAC, federation, and service accounts.',
+    tags: ['IAM','roles','policies','RBAC','ABAC','federation'],
+    detail: {
+      lead: 'IAM is the most critical security control in any cloud environment. Over-permissive IAM is the root cause of the majority of cloud security incidents.',
+      sections: [
+        {
+          title: 'IAM Hierarchy',
+          body: `<strong>AWS</strong>: Account → User/Role/Group → Policy (identity-based or resource-based). Service accounts = IAM Roles for EC2/Lambda/ECS.<br><br>
+<strong>GCP</strong>: Organisation → Folder → Project → Resource. Permissions via IAM bindings (member + role + resource). Service accounts are first-class principals.<br><br>
+<strong>Azure</strong>: Management Group → Subscription → Resource Group → Resource. RBAC assignments (principal + role + scope). Managed Identities replace service accounts.`
+        },
+        {
+          title: 'Least-Privilege Enforcement',
+          code: `# AWS: Generate least-privilege policy from CloudTrail using IAM Access Analyzer
+aws accessanalyzer create-access-preview \\
+  --analyzer-arn arn:aws:access-analyzer:... \\
+  --configurations ...
+
+# Use IAM Access Advisor to see last-used dates
+aws iam get-service-last-accessed-details --job-id &lt;job-id&gt;
+
+# Remove permissions not used in 90+ days
+# GCP: Use Policy Analyzer to find unused permissions
+gcloud policy-intelligence query-activity \\
+  --activity-type=serviceAccountLastAuthentication \\
+  --project=my-project`
+        },
+        {
+          title: 'Role Assumption vs Long-Lived Credentials',
+          body: `<strong>Never use long-lived access keys</strong> for compute workloads (EC2, GKE pods, Lambda). Use role assumption instead:<br><br>
+• EC2: IAM Instance Profile → instance assumes role at launch<br>
+• Lambda: Execution role → Lambda service assumes role<br>
+• EKS: IRSA (IAM Roles for Service Accounts) → pod-level role<br>
+• GCP: Workload Identity Federation → avoids service account JSON keys<br>
+• Azure: Managed Identity → system or user assigned, no credentials to manage`,
+          callout: { type: 'danger', text: '🚨 Access keys in code, env vars, or config files cause most credential leakage incidents. Use role assumption — always.' }
+        }
+      ]
+    }
+  },
+  {
+    id: 'encryption', domain: 'security',
+    icon: '🔒', accent: '#ff5a6e',
+    title: 'Encryption & KMS',
+    desc: 'Encryption at rest, in transit, envelope encryption, KMS key policies, and HSM vs software keys.',
+    tags: ['KMS','CMK','envelope encryption','TLS','HSM'],
+    detail: {
+      lead: 'Encryption should be the default, not an afterthought. Cloud KMS services make it easy to centrally manage keys with automatic rotation.',
+      sections: [
+        {
+          title: 'Encryption Layers',
+          body: `<strong>In transit</strong>: TLS 1.2+ for all API calls (enforced by cloud providers). Enforce TLS 1.3 for your own services. Use ACM (AWS), Google-managed certs, or Azure Key Vault to automate certificate lifecycle.<br><br>
+<strong>At rest</strong>: All major storage services (S3, GCS, Azure Blob, RDS, etc.) support server-side encryption. Choose:<br>
+— <em>SSE-S3/Google-managed/Platform-managed</em>: Provider manages keys. Easy, free, good for most workloads.<br>
+— <em>SSE-KMS/CMEK/Customer-managed key</em>: You create and control keys in KMS. Required for compliance (HIPAA, FedRAMP, SOC 2).<br>
+— <em>SSE-C/CSEK</em>: You provide keys per request. Maximum control, maximum operational burden.`
+        },
+        {
+          title: 'Envelope Encryption',
+          body: `KMS doesn't encrypt your data directly — it encrypts a <em>data encryption key (DEK)</em> that encrypts your data. This is envelope encryption.<br><br>
+<strong>Flow</strong>: KMS generates DEK → DEK encrypts data → KMS key (KEK) encrypts DEK → encrypted DEK stored alongside data → to decrypt: KMS decrypts DEK → DEK decrypts data.<br><br>
+<strong>Benefit</strong>: KMS only handles small DEK operations. Your large data never passes through KMS. Key rotation only requires re-encrypting DEKs, not all data.`
+        },
+        {
+          title: 'Key Rotation Policy',
+          code: `# AWS KMS — enable automatic annual rotation
+aws kms enable-key-rotation --key-id arn:aws:kms:...
+
+# AWS KMS — set on-demand rotation (newer feature)
+aws kms rotate-key-on-demand --key-id arn:aws:kms:...
+
+# GCP — set rotation period on creation
+gcloud kms keys create my-key \\
+  --keyring my-keyring \\
+  --location global \\
+  --purpose encryption \\
+  --rotation-period 90d \\
+  --next-rotation-time 2026-01-01T00:00:00Z`
+        }
+      ]
+    }
+  },
+  {
+    id: 'secrets-management', domain: 'security',
+    icon: '🗝️', accent: '#ffd166',
+    title: 'Secrets Management',
+    desc: 'Secrets Manager, Secret Manager, Key Vault — dynamic secrets, rotation, and injection patterns.',
+    tags: ['Secrets Manager','Key Vault','rotation','dynamic secrets','Vault'],
+    detail: {
+      lead: 'Hardcoded secrets cause more breaches than sophisticated attacks. Centralised secrets management with automatic rotation is non-negotiable in production.',
+      sections: [
+        {
+          title: 'Managed Secrets Services',
+          table: {
+            headers: ['Feature', 'AWS Secrets Manager', 'GCP Secret Manager', 'Azure Key Vault'],
+            rows: [
+              ['Automatic rotation', 'Yes (Lambda-backed)', 'Via Cloud Functions', 'Yes (built-in for Azure services)'],
+              ['Pricing', '$0.40/secret/mo + $0.05/10K API calls', '$0.06/10K access ops', '$0.03/10K ops (Std)'],
+              ['Versioning', 'Yes (AWSCURRENT/AWSPREVIOUS)', 'Yes', 'Yes'],
+              ['Cross-account / cross-project', 'Yes (resource policy)', 'Yes (IAM)', 'Yes (access policies)'],
+              ['Integration', 'ECS, Lambda, RDS auto-rotation', 'GKE, Cloud Run', 'AKS, App Service'],
+            ]
+          }
+        },
+        {
+          title: 'Secret Injection Patterns',
+          code: `# Pattern 1: Env var injection at runtime (ECS example)
+# Task definition — never put value directly in env, reference Secret ARN
+{
+  "secrets": [
+    {
+      "name": "DATABASE_PASSWORD",
+      "valueFrom": "arn:aws:secretsmanager:us-east-1:123:secret:prod/db-password"
+    }
+  ]
+}
+
+# Pattern 2: Kubernetes External Secrets Operator
+# Syncs cloud secrets into K8s Secrets automatically
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  name: db-secret
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    name: aws-secretsmanager
+    kind: ClusterSecretStore
+  target:
+    name: db-credentials
+  data:
+  - secretKey: password
+    remoteRef:
+      key: prod/db-password`
+        }
+      ]
+    }
+  },
+  {
+    id: 'compliance', domain: 'security',
+    icon: '📋', accent: '#4d9fff',
+    title: 'Compliance & Governance',
+    desc: 'SOC 2, HIPAA, PCI-DSS, GDPR on cloud — shared model, audit tools, and policy enforcement.',
+    tags: ['SOC 2','HIPAA','PCI-DSS','GDPR','AWS Config','Security Center'],
+    detail: {
+      lead: 'Cloud providers are certified against dozens of compliance frameworks — but certification of the provider does not mean your workload is compliant.',
+      sections: [
+        {
+          title: 'Provider Compliance Coverage',
+          table: {
+            headers: ['Framework', 'AWS', 'GCP', 'Azure', 'Customer scope'],
+            rows: [
+              ['SOC 2 Type II', '✅ Many services', '✅ Many services', '✅ Many services', 'Your app + data handling'],
+              ['HIPAA', '✅ BAA available', '✅ BAA available', '✅ BAA available', 'PHI handling, access controls'],
+              ['PCI DSS Level 1', '✅', '✅', '✅', 'Cardholder data environment'],
+              ['ISO 27001', '✅', '✅', '✅', 'ISMS controls you implement'],
+              ['GDPR', '✅ DPA available', '✅ DPA available', '✅ DPA available', 'Data processing, subject rights'],
+              ['FedRAMP', '✅ AWS GovCloud', '✅ (select services)', '✅ Azure Government', 'US federal agencies'],
+            ]
+          }
+        },
+        {
+          title: 'Policy as Code',
+          body: `<strong>AWS Config + AWS Config Rules</strong>: Continuously evaluates resource configs against rules. Managed rules for common checks (e.g., S3 not public, encryption enabled). Auto-remediation via SSM Automation.<br><br>
+<strong>GCP Organization Policy Service</strong>: Enforce constraints across the entire org. E.g., restrict resource creation to approved regions, require OS Login, disable external IPs.<br><br>
+<strong>Azure Policy</strong>: Assign policy definitions at management group, subscription, or resource group scope. Built-in initiatives for HIPAA, ISO 27001, CIS.`
+        }
+      ]
+    }
+  },
+
+  // ARCHITECTURE
+  {
+    id: 'iac', domain: 'arch',
+    icon: '📜', accent: '#ff9500',
+    title: 'Infrastructure as Code',
+    desc: 'Terraform vs CDK vs Pulumi vs native tools — state management, modules, and CI/CD integration.',
+    tags: ['Terraform','CDK','Pulumi','Bicep','CloudFormation','state'],
+    detail: {
+      lead: 'Infra as Code is non-negotiable for production cloud. Manual ClickOps is a liability. Pick a tool and enforce it consistently.',
+      sections: [
+        {
+          title: 'IaC Tool Comparison',
+          table: {
+            headers: ['Tool', 'Language', 'Multi-cloud', 'State', 'Best for'],
+            rows: [
+              ['Terraform / OpenTofu', 'HCL', 'Yes (all clouds)', 'Remote (S3, GCS, Terraform Cloud)', 'Multi-cloud, team standard, most popular'],
+              ['AWS CDK', 'Python/TS/Java/Go', 'AWS only', 'CloudFormation stacks', 'AWS-native teams, typed constructs'],
+              ['Pulumi', 'Python/TS/Go/C#', 'Yes', 'Pulumi Cloud or S3', 'Full-language logic, programmatic infra'],
+              ['AWS CloudFormation', 'JSON/YAML', 'AWS only', 'Managed by CF', 'AWS-native, no external tooling'],
+              ['Azure Bicep', 'Bicep DSL', 'Azure only', 'ARM managed', 'Azure teams wanting ARM alternative'],
+              ['GCP Deployment Manager', 'YAML/Jinja/Python', 'GCP only', 'GCP-managed', 'GCP-native (Terraform preferred)'],
+            ]
+          }
+        },
+        {
+          title: 'Terraform State Best Practices',
+          code: `# terraform/backend.tf — remote state with locking
+terraform {
+  backend "s3" {
+    bucket         = "my-tf-state"
+    key            = "prod/us-east-1/eks/terraform.tfstate"
+    region         = "us-east-1"
+    encrypt        = true
+    dynamodb_table = "tf-state-lock"  # DynamoDB for state locking
+    kms_key_id     = "arn:aws:kms:..."
+  }
+}
+
+# Never commit .tfstate or .tfvars containing secrets
+# Use workspaces for env separation (dev/staging/prod)
+# Modularise: one module per logical resource group
+# Pin provider versions: required_providers { aws = { version = "~> 5.0" } }`
+        }
+      ]
+    }
+  },
+  {
+    id: 'observability', domain: 'arch',
+    icon: '🔭', accent: '#4285f4',
+    title: 'Observability & Monitoring',
+    desc: 'CloudWatch, Cloud Monitoring, Azure Monitor — metrics, logs, traces, dashboards, and alert design.',
+    tags: ['CloudWatch','Cloud Monitoring','OpenTelemetry','tracing','alerting'],
+    detail: {
+      lead: 'Observability is your runtime understanding of system health. Logs tell you what happened. Metrics tell you the scale. Traces tell you where it went.',
+      sections: [
+        {
+          title: 'The Three Pillars',
+          body: `<strong>Metrics</strong>: Numeric measurements over time. CPU, latency, request rate, error rate. Efficient to store and query. Use for alerting and dashboards.<br><br>
+<strong>Logs</strong>: Structured or unstructured text events. Rich context for debugging. Expensive at scale — sample aggressively and index selectively.<br><br>
+<strong>Traces</strong>: End-to-end request tracking across services. Reveals latency breakdowns and cross-service dependencies. Use OpenTelemetry for vendor-neutral instrumentation.`
+        },
+        {
+          title: 'Native Tools vs OpenTelemetry',
+          table: {
+            headers: ['Aspect', 'Native (CloudWatch/Stackdriver)', 'OpenTelemetry + backend'],
+            rows: [
+              ['Setup', 'Zero config for cloud resources', 'Instrumentation required'],
+              ['Vendor lock-in', 'High', 'Low (export to any backend)'],
+              ['Cost', 'Pay per metric/log/trace', 'Backend-dependent; can be OSS'],
+              ['Custom metrics', 'Yes', 'Yes (richer semantic conventions)'],
+              ['Recommended for', 'Teams on single cloud', 'Multi-cloud or wanting flexibility'],
+            ]
+          }
+        },
+        {
+          title: 'Alert Design Principles',
+          body: `<strong>Alert on symptoms, not causes</strong>: Alert on high error rate or latency, not on CPU. CPU high ≠ user impact.<br><br>
+<strong>Multi-window burn rate</strong> (SRE approach): For SLO-based alerting, alert when error budget is burning fast across both short (1h) and long (6h) windows simultaneously.<br><br>
+<strong>Avoid alert fatigue</strong>: Every alert should require human action. Informational alerts → dashboard only. If an alert fires &gt;5× without action in a month, delete or reduce severity.<br><br>
+<strong>Runbooks</strong>: Every alert should link to a runbook. Runbook should answer: what is this, why does it matter, how do I fix it.`
+        }
+      ]
+    }
+  },
+  {
+    id: 'disaster-recovery', domain: 'arch',
+    icon: '🛡️', accent: '#ff5a6e',
+    title: 'Disaster Recovery',
+    desc: 'RTO/RPO trade-offs, backup strategies, pilot light vs warm standby vs active-active, and runbooks.',
+    tags: ['RTO','RPO','backup','pilot light','active-active','failover'],
+    detail: {
+      lead: 'DR is only as good as your last successful recovery test. Untested DR plans are just expensive documentation.',
+      sections: [
+        {
+          title: 'RTO & RPO Defined',
+          body: `<strong>RPO (Recovery Point Objective)</strong>: Maximum acceptable data loss measured in time. "We can lose at most 15 minutes of transactions." Drives backup frequency.<br><br>
+<strong>RTO (Recovery Time Objective)</strong>: Maximum acceptable downtime from incident to recovery. "We must be operational within 4 hours." Drives architecture choice.`
+        },
+        {
+          title: 'DR Strategy Tier Comparison',
+          table: {
+            headers: ['Strategy', 'RPO', 'RTO', 'Cost', 'Description'],
+            rows: [
+              ['Backup & Restore', 'Hours–days', 'Hours–days', 'Lowest', 'Periodic snapshots to S3/GCS. Restore from scratch on failure.'],
+              ['Pilot Light', 'Minutes', '1–4 hours', 'Low', 'Core services (DB) always running; scale-out app tier on failover.'],
+              ['Warm Standby', 'Seconds–minutes', '15–60 min', 'Medium', 'Scaled-down copy always running. Scale up and failover.'],
+              ['Multi-site Active-Active', 'Near zero', 'Near zero', 'Highest', 'Full traffic on 2+ regions. Instant failover via DNS/GLB.'],
+            ]
+          }
+        },
+        {
+          title: 'DR Testing',
+          body: `<strong>Run DR drills quarterly</strong>: Simulate region failure. Actually invoke failover, don't just review the plan.<br><br>
+<strong>Chaos engineering</strong>: Use AWS Fault Injection Simulator, Chaos Monkey, or Gremlin to inject failures in staging/production with blast radius controls.<br><br>
+<strong>Measure actual RTO</strong>: Time every drill. Compare against objective. DR plans rot — what worked 6 months ago may not work after infrastructure changes.`,
+          callout: { type: 'warn', text: '⚠️ 80% of DR plan failures are discovered during the incident, not the drill — because there are no drills. Schedule them now.' }
+        }
+      ]
+    }
+  },
+  {
+    id: 'finops', domain: 'arch',
+    icon: '💰', accent: '#ffd166',
+    title: 'FinOps & Cost Governance',
+    desc: 'Tagging strategies, budgets, anomaly detection, cost allocation, and the FinOps maturity model.',
+    tags: ['tagging','budgets','anomaly detection','cost allocation','FinOps'],
+    detail: {
+      lead: 'FinOps is the practice of bringing financial accountability to cloud spending. Without it, cloud costs grow unpredictably and are impossible to attribute.',
+      sections: [
+        {
+          title: 'Tagging Strategy',
+          body: `Tags are the foundation of cost attribution. Without mandatory tags, you can\'t answer "which team owns this cost?"<br><br>
+<strong>Mandatory tags (enforce via policy)</strong>:<br>
+• <code>Environment</code>: prod | staging | dev<br>
+• <code>Team</code>: engineering | data | platform<br>
+• <code>Service</code>: payment-api | auth | data-pipeline<br>
+• <code>CostCenter</code>: 1234 | 5678<br><br>
+<strong>Enforcement</strong>: AWS Config rule "required-tags", GCP Organization Policy with tag bindings, Azure Policy tag enforcement.`
+        },
+        {
+          title: 'Cost Anomaly Detection',
+          body: `<strong>AWS Cost Anomaly Detection</strong>: ML-based; define monitors by service/account/tag. Alerts when spend deviates significantly from learned baseline. Free to use.<br><br>
+<strong>GCP Budgets + Alerting</strong>: Set budgets per project/billing account. Alert at 50/75/90/100% of budget. Trigger Pub/Sub → Cloud Function to auto-stop non-prod resources.<br><br>
+<strong>Azure Cost Alerts</strong>: Budget alerts + anomaly alerts in Cost Management. Can auto-provision or alert on resource-level anomalies.`
+        },
+        {
+          title: 'FinOps Maturity Model',
+          table: {
+            headers: ['Stage', 'Crawl', 'Walk', 'Run'],
+            rows: [
+              ['Visibility', 'Basic billing reports', 'Tagged cost allocation by team', 'Real-time per-service unit economics'],
+              ['Optimisation', 'Ad-hoc rightsizing', 'Reserved instance planning', 'Automated rightsizing + continuous RI optimisation'],
+              ['Operations', 'Monthly review', 'Weekly cloud cost meetings', 'Engineering teams own their cloud budgets'],
+              ['Culture', 'Finance owns cloud costs', 'Shared ownership emerging', 'Engineers default to cost-aware decisions'],
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    id: 'cicd-cloud', domain: 'arch',
+    icon: '🔄', accent: '#2dd4a0',
+    title: 'CI/CD on Cloud',
+    desc: 'CodePipeline vs Cloud Build vs Azure DevOps, GitOps, deployment strategies, and rollback patterns.',
+    tags: ['CodePipeline','Cloud Build','Azure DevOps','GitOps','canary','blue-green'],
+    detail: {
+      lead: 'Cloud-native CI/CD pipelines close the loop between code commit and production deployment with automated testing, security scanning, and progressive rollouts.',
+      sections: [
+        {
+          title: 'Pipeline Tools Comparison',
+          table: {
+            headers: ['Aspect', 'AWS CodePipeline/Build', 'GCP Cloud Build', 'Azure DevOps Pipelines'],
+            rows: [
+              ['Config format', 'YAML (BuildSpec)', 'YAML (cloudbuild.yaml)', 'YAML (azure-pipelines.yml)'],
+              ['Pricing', '$1/pipeline/mo + $0.005/build-min', '$0.003/build-min (after 120 free)', '$6/user/mo or free for OSS'],
+              ['Native integrations', 'Best with AWS services', 'GCP services, GitHub', 'Azure services, GitHub, Jira'],
+              ['Multi-cloud support', 'Limited', 'Limited', 'Good (GitHub Actions compatible)'],
+              ['GitOps support', 'Via CodePipeline + FluxCD', 'Via Cloud Deploy + Flux/Argo', 'Via Argo CD / Flux'],
+            ]
+          }
+        },
+        {
+          title: 'Deployment Strategies',
+          body: `<strong>Rolling update</strong>: Replace instances/pods incrementally. No downtime but temporary mixed versions. Default in Kubernetes.<br><br>
+<strong>Blue-Green</strong>: Run two identical environments. Switch traffic 100% via load balancer/DNS. Instant rollback by switching back. Doubles infrastructure cost during deploy.<br><br>
+<strong>Canary</strong>: Send N% of traffic to new version. Monitor error rates and latency. Gradually increase to 100% or roll back. Best for detecting production-only issues.`
+        }
+      ]
+    }
+  },
+];
+
+// ──────────────────────────────────────────────
+// CHECKLISTS DATA
+// ──────────────────────────────────────────────
+const CHECKLISTS = [
+  {
+    id: 'cl-production',
+    title: 'Pre-Production Deployment',
+    items: [
+      'All resources tagged with Environment, Team, Service, CostCenter',
+      'IAM roles use least-privilege; no wildcard "*" actions in policies',
+      'Multi-AZ deployment enabled for all stateful services',
+      'Auto-scaling configured with target tracking for compute tier',
+      'Health checks configured on load balancer target groups',
+      'Secrets stored in Secrets Manager / Key Vault — no hardcoded credentials',
+      'Encryption at rest enabled for all storage services',
+      'TLS 1.2+ enforced; HTTP → HTTPS redirects configured',
+      'VPC flow logs enabled for network traffic visibility',
+      'CloudTrail / Cloud Audit Logs enabled for all regions/services',
+      'Backup policy defined and tested; RTO/RPO documented',
+      'Budget alert configured at 80% of monthly spend target',
+    ]
+  },
+  {
+    id: 'cl-security',
+    title: 'Security Hardening',
+    items: [
+      'MFA enabled on all IAM users and root/admin accounts',
+      'Root account has no access keys; used only for break-glass',
+      'No S3 buckets, GCS buckets, or Azure Blob containers publicly accessible',
+      'Security groups / firewall rules deny all except explicitly required ports',
+      'GuardDuty / Security Command Center / Microsoft Defender enabled',
+      'Vulnerability scanning enabled for container images (ECR/GCR/ACR)',
+      'SSL/TLS certificates managed via ACM / Google-managed / Key Vault',
+      'WAF attached to internet-facing load balancers and CDN distributions',
+      'CloudTrail / audit logs retained for ≥ 1 year and immutable',
+      'IAM Access Analyzer / Policy Analyzer enabled to find external access',
+      'Patch management automated for managed nodes and container base images',
+      'Incident response runbook documented and team trained',
+    ]
+  },
+  {
+    id: 'cl-cost',
+    title: 'Cost Optimisation',
+    items: [
+      'Reserved Instances / Committed Use covers ≥70% of baseline compute',
+      'Auto-scaling configured to scale in after sustained low utilisation',
+      'Dev/test environments auto-stopped outside business hours',
+      'S3 / GCS / Blob lifecycle policies move objects to lower tiers after 30 days',
+      'Idle resources identified and terminated (stopped VMs, unattached EBS)',
+      'Egress costs reviewed; CDN used for static assets serving to internet',
+      'Right-sizing recommendations reviewed quarterly',
+      'Spot / Preemptible instances used for batch and fault-tolerant workloads',
+      'Data transfer architecture reviewed for cross-AZ and cross-region charges',
+      'RI / Savings Plan coverage report reviewed monthly',
+    ]
+  },
+  {
+    id: 'cl-dr',
+    title: 'Disaster Recovery Readiness',
+    items: [
+      'RTO and RPO defined and agreed with stakeholders for each service tier',
+      'DR strategy selected (Backup/Restore, Pilot Light, Warm Standby, Active-Active)',
+      'Cross-region backups configured and verified restorable',
+      'Database snapshots automated; restore procedure documented and tested',
+      'DNS failover configured with health checks (Route 53 / Cloud DNS)',
+      'DR runbook written, reviewed, and accessible outside primary cloud account',
+      'DR drill scheduled and completed within the last 6 months',
+      'Runbook RTO measurement from last drill meets the defined objective',
+      'On-call rotation and escalation path documented',
+      'Blast radius of any single component failure mapped and bounded',
+    ]
+  },
+];
+
+// ──────────────────────────────────────────────
+// RENDERING ENGINE
+// ──────────────────────────────────────────────
+function renderCards(topics, containerId) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  container.innerHTML = '';
+  topics.forEach(t => {
+    const div = document.createElement('div');
+    div.className = 'domain-card';
+    div.style.setProperty('--card-accent', t.accent);
+    div.innerHTML = `
+      <div class="domain-card-header">
+        <div class="domain-icon">${t.icon}</div>
+        <div><h3>${t.title}</h3></div>
+      </div>
+      <p>${t.desc}</p>
+      <div class="tag-row">${t.tags.map(g=>`<span class="tag">${g}</span>`).join('')}</div>
+      <span class="card-arrow">→</span>`;
+    div.onclick = () => openDetail(t.id, containerId);
+    container.appendChild(div);
+  });
+}
+
+function openDetail(topicId, fromGrid) {
+  const t = TOPICS.find(x => x.id === topicId);
+  if (!t) return;
+
+  // Determine context
+  const isAllTab = fromGrid && fromGrid.startsWith('grid-');
+  const tab = isAllTab ? 'all' : (fromGrid ? fromGrid.replace('grid2-','') : 'all');
+  const cardsViewId = isAllTab ? 'all-cards-view' : `${tab}-cards-view`;
+  const detailViewId = isAllTab ? 'all-detail-view' : `${tab}-detail-view`;
+
+  document.getElementById(cardsViewId).classList.add('hidden');
+  const dv = document.getElementById(detailViewId);
+  dv.classList.remove('hidden');
+  dv.innerHTML = buildDetailHTML(t, tab, cardsViewId, detailViewId);
+  dv.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function buildDetailHTML(t, tab, cardsViewId, detailViewId) {
+  let html = `
+    <button class="detail-back" onclick="closeDetail('${cardsViewId}','${detailViewId}')">← Back to all topics</button>
+    <div class="provider-badges">
+      <span class="pbadge pbadge-aws">AWS</span>
+      <span class="pbadge pbadge-gcp">GCP</span>
+      <span class="pbadge pbadge-azure">Azure</span>
+    </div>
+    <div class="detail-title">${t.icon} ${t.title}</div>
+    <div class="detail-lead">${t.detail.lead}</div>`;
+
+  t.detail.sections.forEach(s => {
+    html += `<div class="detail-section"><h4>${s.title}</h4>`;
+    if (s.body) html += `<p>${s.body}</p>`;
+    if (s.callout) {
+      html += `<div class="callout ${s.callout.type||''}"><p>${s.callout.text}</p></div>`;
+    }
+    if (s.table) {
+      html += `<div class="table-wrap"><table class="comparison-table"><thead><tr>${s.table.headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>`;
+      s.table.rows.forEach(r => { html += `<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`; });
+      html += `</tbody></table></div>`;
+    }
+    if (s.code) {
+      html += `<div class="code-block">${s.code.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>`;
+    }
+    if (s.decision) {
+      html += `<div class="decision-tree"><div class="dt-q">${s.decision.q}</div><div class="dt-opts">`;
+      s.decision.opts.forEach(o => { html += `<div class="dt-opt">${o.cond} <span class="dt-ans">${o.ans}</span></div>`; });
+      html += `</div></div>`;
+    }
+    html += `</div>`;
+  });
+
+  return html;
+}
+
+function closeDetail(cardsViewId, detailViewId) {
+  document.getElementById(cardsViewId).classList.remove('hidden');
+  document.getElementById(detailViewId).classList.add('hidden');
+  document.getElementById(detailViewId).innerHTML = '';
+}
+
+// ──────────────────────────────────────────────
+// TABS
+// ──────────────────────────────────────────────
+function showTab(name) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('[data-tab]').forEach(b => b.classList.remove('active'));
+  document.getElementById(`tab-${name}`).classList.add('active');
+  document.querySelector(`[data-tab="${name}"]`).classList.add('active');
+  // Close any open details
+  ['all','foundation','compute','storage','network','security','arch'].forEach(d => {
+    const dv = document.getElementById(`${d}-detail-view`);
+    if (dv) { dv.classList.add('hidden'); dv.innerHTML=''; }
+    const cv = document.getElementById(`${d}-cards-view`);
+    if (cv) cv.classList.remove('hidden');
+  });
+}
+
+// ──────────────────────────────────────────────
+// SEARCH
+// ──────────────────────────────────────────────
+document.getElementById('search-input').addEventListener('input', function() {
+  const q = this.value.toLowerCase().trim();
+  if (!q) {
+    document.querySelectorAll('.domain-card').forEach(c => c.classList.remove('hidden'));
+    return;
+  }
+  TOPICS.forEach(t => {
+    const match = t.title.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) || t.tags.some(g=>g.toLowerCase().includes(q));
+    const cards = document.querySelectorAll(`[data-topic="${t.id}"]`);
+    cards.forEach(c => c.classList.toggle('hidden', !match));
+  });
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === '/') { e.preventDefault(); document.getElementById('search-input').focus(); }
+  if (e.key === 'Escape') { document.getElementById('search-input').value = ''; document.getElementById('search-input').dispatchEvent(new Event('input')); }
+});
+
+// ──────────────────────────────────────────────
+// CALCULATORS
+// ──────────────────────────────────────────────
+function calcVM() {
+  const vcpus = +document.getElementById('c-vcpus').value;
+  const inst = +document.getElementById('c-inst').value;
+  const hours = +document.getElementById('c-hours').value;
+  const pAws = +document.getElementById('p-aws').value;
+  const pGcp = +document.getElementById('p-gcp').value;
+  const pAzure = +document.getElementById('p-azure').value;
+  const resDis = +document.getElementById('c-reserved').value / 100;
+  const spotDis = +document.getElementById('c-spot').value / 100;
+
+  document.getElementById('v-vcpus').textContent = vcpus;
+  document.getElementById('v-ram').textContent = document.getElementById('c-ram').value + ' GB';
+  document.getElementById('v-inst').textContent = inst;
+  document.getElementById('v-hours').textContent = hours + ' h';
+  document.getElementById('v-reserved').textContent = document.getElementById('c-reserved').value + '%';
+  document.getElementById('v-spot').textContent = document.getElementById('c-spot').value + '%';
+
+  const hoursPerMonth = hours * 30;
+  const awsOd = pAws * vcpus * inst * hoursPerMonth;
+  const gcpOd = pGcp * vcpus * inst * hoursPerMonth;
+  const azureOd = pAzure * vcpus * inst * hoursPerMonth;
+  const bestOd = Math.min(awsOd, gcpOd, azureOd);
+  const reserved = bestOd * (1 - resDis);
+  const spot = bestOd * (1 - spotDis);
+
+  const fmt = v => '$' + v.toLocaleString('en-US', {maximumFractionDigits:0});
+  document.getElementById('r-aws-od').textContent = fmt(awsOd);
+  document.getElementById('r-gcp-od').textContent = fmt(gcpOd);
+  document.getElementById('r-azure-od').textContent = fmt(azureOd);
+  document.getElementById('r-reserved').textContent = fmt(reserved);
+  document.getElementById('r-spot').textContent = fmt(spot);
+  document.getElementById('r-spot-save').textContent = fmt(bestOd - spot);
+}
+
+function calcStorage() {
+  const sizeTB = +document.getElementById('s-size').value;
+  const gets = +document.getElementById('s-gets').value * 1e6;
+  const puts = +document.getElementById('s-puts').value * 1e6;
+  const egressTB = +document.getElementById('s-egress').value;
+
+  document.getElementById('sv-size').textContent = sizeTB + ' TB';
+  document.getElementById('sv-gets').textContent = document.getElementById('s-gets').value + 'M';
+  document.getElementById('sv-puts').textContent = document.getElementById('s-puts').value + 'M';
+  document.getElementById('sv-egress').textContent = egressTB + ' TB';
+
+  const sizeGB = sizeTB * 1024;
+  const egressGB = egressTB * 1024;
+  const getsPer10K = gets / 10000 * 0.0004;
+  const putsPer10K = puts / 10000 * 0.005;
+  const opsAws = getsPer10K + putsPer10K;
+
+  const pAws = +document.getElementById('sp-aws').value;
+  const pGcp = +document.getElementById('sp-gcp').value;
+  const pAzure = +document.getElementById('sp-azure').value;
+  const pEgress = +document.getElementById('sp-egress').value;
+
+  const storeAws = sizeGB * pAws + opsAws;
+  const storeGcp = sizeGB * pGcp + opsAws * 0.9;
+  const storeAzure = sizeGB * pAzure + opsAws * 0.95;
+  const egress = egressGB * pEgress;
+
+  const fmt = v => '$' + v.toLocaleString('en-US', {maximumFractionDigits:0});
+  document.getElementById('sr-aws').textContent = fmt(storeAws);
+  document.getElementById('sr-gcp').textContent = fmt(storeGcp);
+  document.getElementById('sr-azure').textContent = fmt(storeAzure);
+  document.getElementById('sr-egress').textContent = fmt(egress);
+}
+
+// ──────────────────────────────────────────────
+// CHECKLISTS
+// ──────────────────────────────────────────────
+function renderChecklists() {
+  const container = document.getElementById('checklist-container');
+  const state = JSON.parse(localStorage.getItem('cloud-guide-checklists') || '{}');
+
+  container.innerHTML = '';
+  CHECKLISTS.forEach(cl => {
+    const checked = state[cl.id] || [];
+    const total = cl.items.length;
+    const done = checked.length;
+    const pct = Math.round(done / total * 100);
+
+    let html = `<div class="checklist-card">
+      <h3>${cl.title}</h3>
+      <div class="progress-label">${done} / ${total}</div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%"></div></div>`;
+
+    cl.items.forEach((item, i) => {
+      const isChecked = checked.includes(i);
+      html += `<div class="checklist-item ${isChecked?'checked':''}" onclick="toggleCheck('${cl.id}',${i})">
+        <div class="check-box">${isChecked?'✓':''}</div>
+        <div class="check-text">${item}</div>
+      </div>`;
+    });
+
+    html += '</div>';
+    container.innerHTML += html;
+  });
+}
+
+function toggleCheck(clId, idx) {
+  const state = JSON.parse(localStorage.getItem('cloud-guide-checklists') || '{}');
+  if (!state[clId]) state[clId] = [];
+  const pos = state[clId].indexOf(idx);
+  if (pos > -1) state[clId].splice(pos, 1);
+  else state[clId].push(idx);
+  localStorage.setItem('cloud-guide-checklists', JSON.stringify(state));
+  renderChecklists();
+}
+
+// ──────────────────────────────────────────────
+// COPY LINK
+// ──────────────────────────────────────────────
+function copyLink() {
+  navigator.clipboard.writeText(window.location.href).then(() => {
+    const btn = event.target;
+    btn.textContent = '✓ Copied!';
+    setTimeout(()=>btn.textContent='🔗 Copy link', 2000);
+  });
+  return false;
+}
+
+// ──────────────────────────────────────────────
+// SCROLL TOP
+// ──────────────────────────────────────────────
+const topBtn = document.getElementById('top-btn');
+window.addEventListener('scroll', () => {
+  topBtn.classList.toggle('visible', window.scrollY > 400);
+});
+topBtn.onclick = () => window.scrollTo({top:0,behavior:'smooth'});
+
+// ──────────────────────────────────────────────
+// INIT
+// ──────────────────────────────────────────────
+const domains = ['foundation','compute','storage','network','security','arch'];
+domains.forEach(d => {
+  const topicsInDomain = TOPICS.filter(t => t.domain === d);
+  renderCards(topicsInDomain, `grid-${d}`);
+  renderCards(topicsInDomain, `grid2-${d}`);
+  // Add data-topic attributes for search
+});
+
+// Add data-topic to all cards (after rendering)
+setTimeout(() => {
+  TOPICS.forEach(t => {
+    document.querySelectorAll('.domain-card').forEach(c => {
+      if (c.querySelector('h3')?.textContent === t.title) {
+        c.setAttribute('data-topic', t.id);
+      }
+    });
+  });
+}, 100);
+
+renderChecklists();
+calcVM();
+calcStorage();
+</script>
+</body>
+</html>
